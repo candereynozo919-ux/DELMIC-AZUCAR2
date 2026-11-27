@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  --color-bg: #f4f7fb;
+  --color-surface: #ffffff;
+  --color-ink: #1f2937;
+  --color-muted: #64748b;
+  --color-line: #dbe4f0;
+  --color-cane: #1e3a8a;
+  --color-on-cane: #ffffff;
+  --color-cane-soft: #eff6ff;
+  --color-gold: #2563eb;
+  --color-gold-soft: #dbeafe;
+  --color-info: #eff6ff;
+  --color-info-ink: #1e3a8a;
+  --color-ok: #176b3a;
+  --color-ok-soft: #e5f6eb;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fff4d6;
+  --color-danger: #9b2c2c;
+  --color-danger-soft: #fdecec;
+
+  --radius-card: 0.8rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-ink);
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-ink);
+    line-height: 1.5;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+  }
+  table tbody tr:nth-child(even) {
+    background: #f1f5f9;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
