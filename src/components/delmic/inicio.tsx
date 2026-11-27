@@ -641,6 +641,7 @@ const FILAS_GANTT_DELMIC: FilaGanttData[] = [
   },
 ];
 
+// Nombres alineados exactamente con los archivos subidos al repositorio
 const ESPACIOS_IMAGENES_POR_DEFECTO: Record<string, string> = {
   "a1-2-1-contexto": `${BASE_URL}2-1-contexto.png`,
   "a1-3-1-organigrama": `${BASE_URL}3-1-organigrama.png`,
@@ -720,6 +721,9 @@ const SEG_FIN_INSTITUCIONAL = 12;
 const SEG_CIERRE_LIMPIO = 4.5;
 
 const esKeyAvance = (s: SeccionActivaInicio): s is AvanceKey => s.startsWith("avance-");
+
+const esImagenPorExtension = (ruta: string): boolean =>
+  /\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(ruta);
 
 const normalizarTexto = (texto: string): string =>
   texto
@@ -3959,7 +3963,7 @@ export default function Inicio({
   temaInicialId = null,
   origenExterno = null,
   onSeleccionarSeccion,
-  rutaVideoPortada = `${BASE_URL}portada-delmic.mp4`,
+  rutaVideoPortada = `${BASE_URL}portada-delmic.jpg`,
   rutaLogoDelmic = `${BASE_URL}logo.png`,
   fotosAvances = {},
   espaciosImagenes: espaciosImagenesProp = {},
@@ -4001,6 +4005,8 @@ export default function Inicio({
   const [consultaBusqueda, setConsultaBusqueda] = useState<string>("");
   const [imagenModal, setImagenModal] = useState<ImagenModalData | null>(null);
 
+  const portadaEsImagen = esImagenPorExtension(rutaVideoPortada);
+
   useEffect(() => {
     setSeccionActiva(seccionInicial);
     setTemaSeleccionadoId(temaInicialId ?? null);
@@ -4012,6 +4018,12 @@ export default function Inicio({
   useEffect(() => {
     setModuloSistema(moduloSistemaInicial);
   }, [moduloSistemaInicial]);
+
+  useEffect(() => {
+    if (portadaEsImagen) {
+      setFaseHero("institucional");
+    }
+  }, [portadaEsImagen]);
 
   useEffect(() => {
     if (seccionActiva !== "inicio" || !irAIndiceAlVolver) return;
@@ -4720,16 +4732,30 @@ export default function Inicio({
           <section className="w-full pt-4">
             <div className="mx-auto max-w-[1380px] px-6 sm:px-8 lg:px-10">
               <div className="relative h-[540px] w-full overflow-hidden rounded-3xl border-2 border-[#8A5A1E]/35 bg-[#102B50] sm:h-[600px]">
-                <video
-                  ref={videoRef}
-                  src={rutaVideoPortada}
-                  autoPlay
-                  loop
-                  muted={silenciado}
-                  playsInline
-                  onTimeUpdate={handleTimeUpdateVideo}
-                  className="h-full w-full object-cover object-center"
-                />
+                {portadaEsImagen ? (
+                  <img
+                    src={rutaVideoPortada}
+                    alt="Portada Delmic Azúcar"
+                    onClick={() =>
+                      setImagenModal({
+                        src: rutaVideoPortada,
+                        titulo: "Portada Delmic Azúcar",
+                      })
+                    }
+                    className="h-full w-full cursor-zoom-in object-cover object-center"
+                  />
+                ) : (
+                  <video
+                    ref={videoRef}
+                    src={rutaVideoPortada}
+                    autoPlay
+                    loop
+                    muted={silenciado}
+                    playsInline
+                    onTimeUpdate={handleTimeUpdateVideo}
+                    className="h-full w-full object-cover object-center"
+                  />
+                )}
 
                 <div
                   className={`pointer-events-none absolute inset-0 bg-[#07152B]/55 transition-opacity duration-200 ${
@@ -4738,11 +4764,11 @@ export default function Inicio({
                 />
 
                 <div
-                  className={`relative z-10 flex h-full flex-col justify-end p-6 text-white transition-opacity duration-200 sm:p-10 ${
+                  className={`pointer-events-none relative z-10 flex h-full flex-col justify-end p-6 text-white transition-opacity duration-200 sm:p-10 ${
                     faseHero === "limpio" ? "opacity-0" : "opacity-100"
                   }`}
                 >
-                  <div className="mx-auto w-full max-w-4xl rounded-3xl border border-[#E6C99B]/40 bg-[#102B50]/92 p-5 text-center sm:p-7">
+                  <div className="pointer-events-auto mx-auto w-full max-w-4xl rounded-3xl border border-[#E6C99B]/40 bg-[#102B50]/92 p-5 text-center sm:p-7">
                     <span className="inline-flex rounded-full border border-[#E6C99B]/45 bg-[#07152B]/65 px-4 py-1.5 text-[10px] font-extrabold tracking-[0.18em] text-[#E6C99B] uppercase sm:text-xs">
                       UTN · FRT · Comisión 2KA01
                     </span>
@@ -4783,13 +4809,15 @@ export default function Inicio({
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleToggleSonido}
-                  className="fixed right-6 bottom-6 z-50 cursor-pointer rounded-full border border-[#8A5A1E]/40 bg-[#FAF8F4] px-4 py-2.5 text-xs font-extrabold text-[#0F294A] transition-colors duration-150 hover:bg-[#F5F1E8]"
-                >
-                  {silenciado ? "🔇 Activar sonido" : "🔊 Silenciar"}
-                </button>
+                {!portadaEsImagen && (
+                  <button
+                    type="button"
+                    onClick={handleToggleSonido}
+                    className="fixed right-6 bottom-6 z-50 cursor-pointer rounded-full border border-[#8A5A1E]/40 bg-[#FAF8F4] px-4 py-2.5 text-xs font-extrabold text-[#0F294A] transition-colors duration-150 hover:bg-[#F5F1E8]"
+                  >
+                    {silenciado ? "🔇 Activar sonido" : "🔊 Silenciar"}
+                  </button>
+                )}
               </div>
             </div>
           </section>
