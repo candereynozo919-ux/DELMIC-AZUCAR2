@@ -3963,7 +3963,7 @@ export default function Inicio({
   temaInicialId = null,
   origenExterno = null,
   onSeleccionarSeccion,
-  rutaVideoPortada = `${BASE_URL}fotos/portada-delmic.jpg`,
+  rutaVideoPortada = `${BASE_URL}videos/portada-delmic.mp4`,
   rutaLogoDelmic = `${BASE_URL}fotos/logo.png`,
   fotosAvances = {},
   espaciosImagenes: espaciosImagenesProp = {},
