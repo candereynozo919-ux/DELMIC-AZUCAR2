@@ -2799,6 +2799,282 @@ const INDICES_TFI: Record<AvanceKey, TemaIndice[]> = {
   ],
 };
 
+function EscenaAnimadaCasoDeUso({ temaId }: { temaId: string }) {
+  const [animando, setAnimando] = useState<boolean>(true);
+
+  const metaEscena: Record<
+    string,
+    { badge: string; leyenda: string; paso: string }
+  > = {
+    "a3-cu-1": {
+      badge: "Animación · CU-01",
+      leyenda: "Camión del ingenio llega y el operario baja bolsas de 50 kg validando remito",
+      paso: "50 kg → Remito → Lote",
+    },
+    "a3-cu-2": {
+      badge: "Animación · CU-02",
+      leyenda: "Operario y autoelevador 'Sampi' ubican el lote en depósito y emiten comprobante",
+      paso: "Pdte. Ubicación → Almacenado",
+    },
+    "a3-cu-3": {
+      badge: "Animación · CU-03",
+      leyenda: "Tolva de 50 kg alimenta la fraccionadora para bolsas de 1 kg y fardos de 10 kg",
+      paso: "50 kg → 1 kg → Fardo 10 kg",
+    },
+    "a3-cu-4": {
+      badge: "Animación · CU-04 (<<extend>>)",
+      leyenda: "Si hay merma o barrido, el Supervisor valida su PIN y se descuenta con control",
+      paso: "Merma/Barrido → PIN Supervisor",
+    },
+    "a3-cu-5": {
+      badge: "Animación · CU-05",
+      leyenda: "Finanzas valida stock (sin negativo), calcula importe y salen fardos de 10 kg",
+      paso: "Stock ≥ Venta → Comprobante",
+    },
+    "a3-cu-6": {
+      badge: "Animación · CU-06",
+      leyenda: "El sistema consolida MP, PT, mermas y ventas por rango de fechas para Gerencia",
+      paso: "Rango Fechas → Reporte Gerencial",
+    },
+  };
+
+  const info = metaEscena[temaId];
+  if (!info) return null;
+
+  const estadoAnim = animando ? "running" : "paused";
+
+  return (
+    <div className="rounded-2xl border border-[#8A5A1E]/25 bg-gradient-to-r from-[#FAF8F4] via-[#F5F1E8] to-[#E8F2FA]/70 p-3.5 sm:p-4">
+      <style>{`
+        @keyframes delmicCamionVa {
+          0%, 100% { transform: translateX(0px); }
+          50% { transform: translateX(18px); }
+        }
+        @keyframes delmicBolsaBaja {
+          0% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+          65% { transform: translate(22px, 14px) scale(0.95); opacity: 1; }
+          85% { transform: translate(22px, 16px) scale(0.9); opacity: 0.25; }
+          100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+        }
+        @keyframes delmicOperarioCamina {
+          0%, 100% { transform: translateX(0px) translateY(0px); }
+          50% { transform: translateX(12px) translateY(-2px); }
+        }
+        @keyframes delmicSampiTraslada {
+          0%, 100% { transform: translateX(0px); }
+          50% { transform: translateX(26px); }
+        }
+        @keyframes delmicTolvaGota {
+          0% { transform: translateY(0px); opacity: 0; }
+          25% { opacity: 1; }
+          85% { transform: translateY(20px); opacity: 1; }
+          100% { transform: translateY(24px); opacity: 0; }
+        }
+        @keyframes delmicFardoSale {
+          0%, 100% { transform: translateX(0px); }
+          50% { transform: translateX(16px); }
+        }
+        @keyframes delmicPulsoSuave {
+          0%, 100% { transform: scale(1); opacity: 0.9; }
+          50% { transform: scale(1.08); opacity: 1; }
+        }
+        @keyframes delmicBarraCrece {
+          0%, 100% { transform: scaleY(0.65); }
+          50% { transform: scaleY(1); }
+        }
+      `}</style>
+
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-[#102B50] px-3 py-0.5 font-mono text-[10px] font-extrabold tracking-wider text-[#E6C99B] uppercase">
+            {info.badge}
+          </span>
+          <span className="rounded-full border border-[#8A5A1E]/25 bg-[#FAF8F4] px-2.5 py-0.5 text-[11px] font-bold text-[#134E8E]">
+            {info.paso}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setAnimando((prev) => !prev)}
+          className="cursor-pointer rounded-full border border-[#8A5A1E]/30 bg-[#FAF8F4] px-3 py-1 text-[11px] font-extrabold text-[#0F294A] transition-colors duration-150 hover:bg-[#102B50] hover:text-white"
+        >
+          {animando ? "⏸ Pausar escena" : "▶ Reproducir escena"}
+        </button>
+      </div>
+
+      <div className="overflow-hidden rounded-xl border border-[#8A5A1E]/20 bg-white/80 px-2 py-1.5">
+        {temaId === "a3-cu-1" && (
+          <svg viewBox="0 0 520 96" className="h-24 w-full" aria-label="Escena animada de recepción de bolsas de 50 kg">
+            <line x1="12" y1="82" x2="508" y2="82" stroke="#102B50" strokeWidth="2.5" strokeLinecap="round" />
+            {/* Camión */}
+            <g style={{ animation: "delmicCamionVa 3.2s ease-in-out infinite", animationPlayState: estadoAnim }}>
+              <rect x="24" y="34" width="76" height="34" rx="5" fill="#102B50" />
+              <rect x="100" y="42" width="26" height="26" rx="4" fill="#134E8E" />
+              <rect x="108" y="46" width="12" height="10" rx="1.5" fill="#E0F2FE" />
+              <circle cx="46" cy="70" r="8" fill="#0F294A" />
+              <circle cx="46" cy="70" r="3.5" fill="#E6C99B" />
+              <circle cx="112" cy="70" r="8" fill="#0F294A" />
+              <circle cx="112" cy="70" r="3.5" fill="#E6C99B" />
+            </g>
+            {/* Bolsa 50 kg bajando */}
+            <g style={{ animation: "delmicBolsaBaja 2.6s ease-in-out infinite", animationPlayState: estadoAnim, transformOrigin: "145px 38px" }}>
+              <rect x="134" y="30" width="24" height="20" rx="5" fill="#8A5A1E" />
+              <text x="146" y="43" textAnchor="middle" fill="#FAF8F4" fontSize="8" fontWeight="bold">50kg</text>
+            </g>
+            {/* Personita operario */}
+            <g style={{ animation: "delmicOperarioCamina 2.2s ease-in-out infinite", animationPlayState: estadoAnim }}>
+              <circle cx="215" cy="36" r="7" fill="#134E8E" />
+              <path d="M215 43 V64 M205 50 L215 47 L225 50 M215 64 L207 80 M215 64 L223 80" stroke="#102B50" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+            {/* Remito y Stock */}
+            <rect x="280" y="24" width="84" height="46" rx="8" fill="#F5F1E8" stroke="#8A5A1E" strokeWidth="1.5" />
+            <text x="322" y="42" textAnchor="middle" fill="#102B50" fontSize="9.5" fontWeight="bold">REMITO OK</text>
+            <text x="322" y="57" textAnchor="middle" fill="#8A5A1E" fontSize="8.5" fontWeight="bold">+ Stock MP</text>
+            <rect x="395" y="24" width="102" height="46" rx="8" fill="#102B50" />
+            <text x="446" y="44" textAnchor="middle" fill="#E6C99B" fontSize="9" fontWeight="bold">LOTE ALTA</text>
+            <text x="446" y="58" textAnchor="middle" fill="#FFFFFF" fontSize="8">Pdte. Ubicación</text>
+          </svg>
+        )}
+
+        {temaId === "a3-cu-2" && (
+          <svg viewBox="0 0 520 96" className="h-24 w-full" aria-label="Escena animada de asignación de depósito y comprobante">
+            <line x1="12" y1="82" x2="508" y2="82" stroke="#102B50" strokeWidth="2.5" strokeLinecap="round" />
+            {/* Autoelevador Sampi */}
+            <g style={{ animation: "delmicSampiTraslada 3s ease-in-out infinite", animationPlayState: estadoAnim }}>
+              <rect x="34" y="42" width="54" height="26" rx="5" fill="#134E8E" />
+              <rect x="88" y="32" width="7" height="40" rx="2" fill="#102B50" />
+              <rect x="95" y="54" width="22" height="16" rx="3" fill="#8A5A1E" />
+              <circle cx="48" cy="70" r="7.5" fill="#0F294A" />
+              <circle cx="76" cy="70" r="7.5" fill="#0F294A" />
+              <text x="61" y="58" textAnchor="middle" fill="#E6C99B" fontSize="7.5" fontWeight="bold">SAMPI</text>
+            </g>
+            {/* Operario */}
+            <g style={{ animation: "delmicOperarioCamina 2.4s ease-in-out infinite", animationPlayState: estadoAnim }}>
+              <circle cx="220" cy="36" r="7" fill="#102B50" />
+              <path d="M220 43 V64 M210 51 L220 48 L230 51 M220 64 L212 80 M220 64 L228 80" stroke="#102B50" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+            {/* Estantería / Depósito */}
+            <rect x="275" y="20" width="110" height="54" rx="8" fill="#F5F1E8" stroke="#102B50" strokeWidth="1.5" />
+            <line x1="283" y1="38" x2="377" y2="38" stroke="#8A5A1E" strokeWidth="1.5" />
+            <line x1="283" y1="56" x2="377" y2="56" stroke="#8A5A1E" strokeWidth="1.5" />
+            <text x="330" y="32" textAnchor="middle" fill="#102B50" fontSize="8.5" fontWeight="bold">SECTOR A · PALLET 1</text>
+            <text x="330" y="50" textAnchor="middle" fill="#134E8E" fontSize="8.5" fontWeight="bold">ALMACENADO</text>
+            {/* Comprobante */}
+            <rect x="408" y="24" width="90" height="46" rx="8" fill="#102B50" />
+            <text x="453" y="44" textAnchor="middle" fill="#E6C99B" fontSize="8.5" fontWeight="bold">COMPROBANTE</text>
+            <text x="453" y="58" textAnchor="middle" fill="#FFFFFF" fontSize="8">Ubicación OK</text>
+          </svg>
+        )}
+
+        {temaId === "a3-cu-3" && (
+          <svg viewBox="0 0 520 96" className="h-24 w-full" aria-label="Escena animada de fraccionamiento y producción">
+            <line x1="12" y1="82" x2="508" y2="82" stroke="#102B50" strokeWidth="2.5" strokeLinecap="round" />
+            {/* Tolva 50 kg */}
+            <polygon points="36,22 104,22 82,52 58,52" fill="#102B50" />
+            <text x="70" y="36" textAnchor="middle" fill="#E6C99B" fontSize="8.5" fontWeight="bold">TOLVA 50kg</text>
+            <circle cx="70" cy="58" r="3.5" fill="#8A5A1E" style={{ animation: "delmicTolvaGota 1.8s linear infinite", animationPlayState: estadoAnim }} />
+            {/* Máquina fraccionadora */}
+            <rect x="134" y="28" width="96" height="44" rx="7" fill="#134E8E" />
+            <text x="182" y="47" textAnchor="middle" fill="#FFFFFF" fontSize="8.5" fontWeight="bold">FRACCIONADORA</text>
+            <text x="182" y="61" textAnchor="middle" fill="#E6C99B" fontSize="8">Bolsas de 1 kg</text>
+            {/* Operario */}
+            <g style={{ animation: "delmicOperarioCamina 2.1s ease-in-out infinite", animationPlayState: estadoAnim }}>
+              <circle cx="268" cy="36" r="7" fill="#102B50" />
+              <path d="M268 43 V64 M258 50 L268 47 L278 50 M268 64 L260 80 M268 64 L276 80" stroke="#102B50" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+            {/* Fardos 10 kg */}
+            <g style={{ animation: "delmicFardoSale 2.6s ease-in-out infinite", animationPlayState: estadoAnim }}>
+              <rect x="322" y="28" width="174" height="44" rx="8" fill="#F5F1E8" stroke="#8A5A1E" strokeWidth="1.5" />
+              <text x="409" y="47" textAnchor="middle" fill="#102B50" fontSize="9.5" fontWeight="bold">FARDO 10 kg (10 × 1 kg)</text>
+              <text x="409" y="61" textAnchor="middle" fill="#134E8E" fontSize="8" fontWeight="bold">Lote + Turno + Planilla</text>
+            </g>
+          </svg>
+        )}
+
+        {temaId === "a3-cu-4" && (
+          <svg viewBox="0 0 520 96" className="h-24 w-full" aria-label="Escena animada de baja por avería o merma con PIN de supervisor">
+            <line x1="12" y1="82" x2="508" y2="82" stroke="#102B50" strokeWidth="2.5" strokeLinecap="round" />
+            {/* Operario */}
+            <g style={{ animation: "delmicOperarioCamina 2.4s ease-in-out infinite", animationPlayState: estadoAnim }}>
+              <circle cx="52" cy="36" r="7" fill="#134E8E" />
+              <path d="M52 43 V64 M42 50 L52 47 L62 50 M52 64 L44 80 M52 64 L60 80" stroke="#102B50" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+            {/* Merma / Barrido */}
+            <rect x="96" y="26" width="128" height="44" rx="8" fill="#F5F1E8" stroke="#8A5A1E" strokeWidth="1.5" />
+            <text x="160" y="45" textAnchor="middle" fill="#8A5A1E" fontSize="9" fontWeight="bold">AVERÍA / BARRIDO</text>
+            <text x="160" y="59" textAnchor="middle" fill="#0F294A" fontSize="8">Rotura · Humedad · Kg</text>
+            {/* PIN Supervisor */}
+            <g style={{ animation: "delmicPulsoSuave 2.2s ease-in-out infinite", animationPlayState: estadoAnim, transformOrigin: "305px 48px" }}>
+              <rect x="248" y="24" width="114" height="48" rx="8" fill="#102B50" />
+              <text x="305" y="44" textAnchor="middle" fill="#E6C99B" fontSize="9" fontWeight="bold">SUPERVISOR · PIN</text>
+              <text x="305" y="59" textAnchor="middle" fill="#FFFFFF" fontSize="8.5" fontWeight="bold">Legajo + ••••</text>
+            </g>
+            {/* Descuento */}
+            <rect x="386" y="26" width="114" height="44" rx="8" fill="#E8F2FA" stroke="#134E8E" strokeWidth="1.5" />
+            <text x="443" y="45" textAnchor="middle" fill="#102B50" fontSize="9" fontWeight="bold">BAJA REGISTRADA</text>
+            <text x="443" y="59" textAnchor="middle" fill="#134E8E" fontSize="8" fontWeight="bold">Stock ≥ 0 · Comprobante</text>
+          </svg>
+        )}
+
+        {temaId === "a3-cu-5" && (
+          <svg viewBox="0 0 520 96" className="h-24 w-full" aria-label="Escena animada de venta de fardos de 10 kg">
+            <line x1="12" y1="82" x2="508" y2="82" stroke="#102B50" strokeWidth="2.5" strokeLinecap="round" />
+            {/* Finanzas / Personita */}
+            <g style={{ animation: "delmicOperarioCamina 2.2s ease-in-out infinite", animationPlayState: estadoAnim }}>
+              <circle cx="52" cy="36" r="7" fill="#102B50" />
+              <path d="M52 43 V64 M42 50 L52 47 L62 50 M52 64 L44 80 M52 64 L60 80" stroke="#102B50" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+            {/* Validación de Stock */}
+            <rect x="96" y="24" width="144" height="48" rx="8" fill="#F5F1E8" stroke="#134E8E" strokeWidth="1.5" />
+            <text x="168" y="44" textAnchor="middle" fill="#134E8E" fontSize="9" fontWeight="bold">VALIDA STOCK (RN-04)</text>
+            <text x="168" y="59" textAnchor="middle" fill="#0F294A" fontSize="8">Fardos 10 kg disponibles</text>
+            {/* Fardo en movimiento */}
+            <g style={{ animation: "delmicFardoSale 2.5s ease-in-out infinite", animationPlayState: estadoAnim }}>
+              <rect x="262" y="28" width="114" height="40" rx="8" fill="#102B50" />
+              <text x="319" y="46" textAnchor="middle" fill="#E6C99B" fontSize="9" fontWeight="bold">VENTA + INGRESO</text>
+              <text x="319" y="59" textAnchor="middle" fill="#FFFFFF" fontSize="8">Descuenta fardos</text>
+            </g>
+            {/* Comprobante */}
+            <rect x="398" y="24" width="102" height="48" rx="8" fill="#E8F2FA" stroke="#8A5A1E" strokeWidth="1.5" />
+            <text x="449" y="45" textAnchor="middle" fill="#102B50" fontSize="9" fontWeight="bold">COMPROBANTE</text>
+            <text x="449" y="59" textAnchor="middle" fill="#8A5A1E" fontSize="8" fontWeight="bold">Cliente / Finanzas</text>
+          </svg>
+        )}
+
+        {temaId === "a3-cu-6" && (
+          <svg viewBox="0 0 520 96" className="h-24 w-full" aria-label="Escena animada de reporte estratégico para gerencia">
+            <line x1="12" y1="82" x2="508" y2="82" stroke="#102B50" strokeWidth="2.5" strokeLinecap="round" />
+            {/* Fuentes consolidándose */}
+            <rect x="26" y="22" width="146" height="50" rx="8" fill="#F5F1E8" stroke="#8A5A1E" strokeWidth="1.5" />
+            <text x="99" y="40" textAnchor="middle" fill="#102B50" fontSize="8.5" fontWeight="bold">MP · PT · MERMAS · VENTAS</text>
+            <text x="99" y="56" textAnchor="middle" fill="#134E8E" fontSize="8">Rango de fechas validado</text>
+            {/* Barras animadas del reporte */}
+            <g style={{ animation: "delmicPulsoSuave 2.4s ease-in-out infinite", animationPlayState: estadoAnim, transformOrigin: "245px 48px" }}>
+              <rect x="196" y="22" width="98" height="50" rx="8" fill="#102B50" />
+              <rect x="212" y="44" width="10" height="18" rx="2" fill="#E6C99B" style={{ animation: "delmicBarraCrece 1.8s ease-in-out infinite", animationPlayState: estadoAnim, transformOrigin: "217px 62px" }} />
+              <rect x="230" y="36" width="10" height="26" rx="2" fill="#7DD3FC" style={{ animation: "delmicBarraCrece 2.1s ease-in-out infinite", animationPlayState: estadoAnim, transformOrigin: "235px 62px" }} />
+              <rect x="248" y="30" width="10" height="32" rx="2" fill="#E6C99B" style={{ animation: "delmicBarraCrece 1.6s ease-in-out infinite", animationPlayState: estadoAnim, transformOrigin: "253px 62px" }} />
+              <text x="276" y="49" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="bold">KPIs</text>
+            </g>
+            {/* Gerente */}
+            <g style={{ animation: "delmicOperarioCamina 2.4s ease-in-out infinite", animationPlayState: estadoAnim }}>
+              <circle cx="336" cy="36" r="7" fill="#134E8E" />
+              <path d="M336 43 V64 M326 50 L336 47 L346 50 M336 64 L328 80 M336 64 L344 80" stroke="#102B50" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+            {/* Decisión / Exportar */}
+            <rect x="374" y="24" width="126" height="48" rx="8" fill="#E8F2FA" stroke="#134E8E" strokeWidth="1.5" />
+            <text x="437" y="44" textAnchor="middle" fill="#102B50" fontSize="9" fontWeight="bold">GERENTE GENERAL</text>
+            <text x="437" y="59" textAnchor="middle" fill="#134E8E" fontSize="8" fontWeight="bold">PDF / Impresión / Decisión</text>
+          </svg>
+        )}
+      </div>
+
+      <p className="mt-2 text-xs font-semibold text-sky-950/80">{info.leyenda}</p>
+    </div>
+  );
+}
+
 function PanelPrototipoModulo({
   modulo,
   onCambiarModulo,
@@ -4521,7 +4797,10 @@ export default function Inicio({
                 <h1 className="mt-3 font-serif text-3xl font-extrabold tracking-tight text-[#0F294A] sm:text-4xl">
                   {temaActivo.titulo}
                 </h1>
-                <p className="mt-2 max-w-4xl text-sm text-sky-950/80 sm:text-base">{temaActivo.resumen}</p>
+                <div className="mt-3">
+                  <EscenaAnimadaCasoDeUso temaId={temaActivo.id} />
+                </div>
+                <p className="mt-3 max-w-4xl text-sm text-sky-950/80 sm:text-base">{temaActivo.resumen}</p>
               </div>
 
               <div className="mt-7 space-y-8 text-sm leading-relaxed text-sky-950/90 sm:text-[15px]">
@@ -4837,50 +5116,55 @@ export default function Inicio({
               <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-[#8A5A1E]/20 pb-4">
                 <div>
                   <p className="text-xs font-extrabold tracking-[0.2em] text-[#8A5A1E] uppercase">
-                    UTN · FRT · Comisión 2KA01 · Grupo 8
+                    Equipo Académico y del Proyecto
                   </p>
                   <h2 className="mt-1 font-serif text-2xl font-extrabold tracking-tight text-[#0F294A] sm:text-3xl">
-                    Equipo Académico del Proyecto
+                    Integrantes y Docentes a Cargo
                   </h2>
                 </div>
-                <span className="rounded-full border border-[#8A5A1E]/25 bg-[#FAF8F4] px-4 py-1.5 text-xs font-bold text-[#0C4A6E]">
-                  Trabajo Final Integrador
+                <span className="rounded-full border border-[#8A5A1E]/25 bg-[#FAF8F4] px-3.5 py-1 text-xs font-extrabold text-[#134E8E]">
+                  Grupo 8 · Comisión 2KA01
                 </span>
               </div>
 
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <div className="rounded-2xl border border-[#8A5A1E]/25 bg-[#FAF8F4] p-5 transition-colors duration-150 hover:border-[#8A5A1E]/55">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-serif text-lg font-extrabold tracking-tight text-[#0F294A] sm:text-xl">
-                      Integrantes y Legajos
+                <div className="rounded-2xl border border-[#8A5A1E]/20 bg-[#FAF8F4] p-5 sm:p-6">
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <h3 className="font-serif text-lg font-extrabold text-[#0F294A] sm:text-xl">
+                      Integrantes
                     </h3>
-                    <IconoCanasAzucar className="h-7 w-7 shrink-0" />
+                    <span className="rounded-full bg-[#102B50] px-3 py-0.5 text-[11px] font-bold text-[#E6C99B]">
+                      {integrantes.length} alumnos
+                    </span>
                   </div>
-                  <ul className="mt-3 space-y-2 text-sm text-sky-950/90">
-                    {integrantes.map((integrante, idx) => (
+                  <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {integrantes.map((nombre, i) => (
                       <li
-                        key={`integrante-bajo-video-${idx}`}
-                        className="flex items-center gap-2 rounded-xl bg-[#F5F1E8]/70 px-3 py-1.5 font-semibold text-[#0F294A]"
+                        key={`bloque-integrante-${i}`}
+                        className="rounded-xl border border-[#8A5A1E]/15 bg-[#F5F1E8]/75 px-3.5 py-2.5 text-xs font-bold text-[#0F294A] sm:text-sm"
                       >
-                        <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#134E8E]" />
-                        <span>{integrante}</span>
+                        • {nombre}
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="rounded-2xl border border-[#8A5A1E]/25 bg-[#FAF8F4] p-5 transition-colors duration-150 hover:border-[#8A5A1E]/55">
-                  <h3 className="font-serif text-lg font-extrabold tracking-tight text-[#0F294A] sm:text-xl">
-                    Profesores a cargo
-                  </h3>
-                  <ul className="mt-3 space-y-2 text-sm text-sky-950/90">
-                    {profesores.map((profesor, idx) => (
+                <div className="rounded-2xl border border-[#8A5A1E]/20 bg-[#FAF8F4] p-5 sm:p-6">
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <h3 className="font-serif text-lg font-extrabold text-[#0F294A] sm:text-xl">
+                      Profesores a cargo
+                    </h3>
+                    <span className="rounded-full bg-[#134E8E] px-3 py-0.5 text-[11px] font-bold text-white">
+                      Cátedra
+                    </span>
+                  </div>
+                  <ul className="space-y-2.5">
+                    {profesores.map((nombre, i) => (
                       <li
-                        key={`profesor-bajo-video-${idx}`}
-                        className="flex items-center gap-2 rounded-xl bg-[#F5F1E8]/70 px-3 py-1.5 font-semibold text-[#0F294A]"
+                        key={`bloque-profesor-${i}`}
+                        className="rounded-xl border border-[#8A5A1E]/15 bg-[#F5F1E8]/75 px-4 py-3 text-xs font-bold text-[#0F294A] sm:text-sm"
                       >
-                        <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#8A5A1E]" />
-                        <span>{profesor}</span>
+                        • {nombre}
                       </li>
                     ))}
                   </ul>
@@ -4889,183 +5173,229 @@ export default function Inicio({
             </div>
           </section>
 
-          <section className="mx-auto max-w-[1380px] px-6 pt-12 sm:px-8 lg:px-10">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-[#8A5A1E]/20 pb-4">
-              <div>
-                <p className="text-xs font-extrabold tracking-[0.2em] text-[#8A5A1E] uppercase">
-                  Conocé nuestra empresa
-                </p>
-                <h2 className="mt-1 font-serif text-2xl font-extrabold tracking-tight text-[#102B50] sm:text-3xl">
-                  Delmic desde adentro
-                </h2>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-sky-950/75">
-                  Nuestra gente, nuestro lugar y el trabajo que transforma cada etapa del proceso.
-                </p>
+          {/* Secciones de Avance 1 a Avance 4 + Sistema de Gestión */}
+          <section
+            ref={grillaRef}
+            className="mx-auto max-w-[1380px] scroll-mt-24 px-6 py-10 sm:px-8 lg:px-10"
+          >
+            <div className="relative rounded-3xl border border-[#8A5A1E]/30 bg-[#F5F1E8] p-6 pt-8 sm:p-8 sm:pt-9">
+              <div className="mx-auto -mt-12 mb-3 flex w-fit items-center gap-2.5 rounded-full border border-[#E6C99B]/50 bg-[#102B50] px-4 py-1.5 text-[#E6C99B]">
+                <IconoCanasAzucar className="h-7 w-7" />
+                <span className="text-[10px] font-extrabold tracking-[0.2em] text-[#E6C99B] uppercase">
+                  Cosecha del Conocimiento · TFI
+                </span>
               </div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#8A5A1E]/30 bg-[#F5F1E8] px-4 py-2 text-xs font-bold text-[#17466F]">
-                <span className="h-2 w-2 rounded-full bg-[#8A5A1E]" />
-                <span>Nuestra identidad</span>
-              </span>
-            </div>
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-              {(
-                [
-                  {
-                    codigo: "01",
-                    keys: ["foto-equipo", "foto-equipo-2"] as const,
-                    titulo: "Nuestro equipo",
-                    detalle: "Las personas que forman parte de Delmic",
-                    icono: "👥",
-                  },
-                  {
-                    codigo: "02",
-                    keys: ["foto-establecimiento", "foto-establecimiento-2"] as const,
-                    titulo: "Nuestro establecimiento",
-                    detalle: "El espacio donde hacemos nuestro trabajo",
-                    icono: "🏭",
-                  },
-                  {
-                    codigo: "03",
-                    keys: ["foto-proceso", "foto-proceso-2"] as const,
-                    titulo: "Nuestro proceso",
-                    detalle: "El trabajo detrás del fraccionamiento",
-                    icono: "⚙️",
-                  },
-                ]
-              ).map((foto) => {
-                const fotosDisponibles = foto.keys
-                  .map((k) => espaciosImagenes[k])
-                  .filter((src): src is string => Boolean(src));
-                const primeraFoto = fotosDisponibles[0];
+              <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-[#8A5A1E]/20 pb-4">
+                <div>
+                  <p className="text-xs font-extrabold tracking-[0.2em] text-[#8A5A1E] uppercase">
+                    Estructura del Trabajo Final Integrador
+                  </p>
+                  <h2 className="mt-1 font-serif text-2xl font-extrabold tracking-tight text-[#0F294A] sm:text-3xl">
+                    Avances del Proyecto y Sistema de Gestión
+                  </h2>
+                </div>
+                <span className="rounded-full border border-[#8A5A1E]/25 bg-[#FAF8F4] px-3.5 py-1 text-xs font-extrabold text-[#134E8E]">
+                  Avances 1–4 + SGA
+                </span>
+              </div>
 
-                return (
-                  <article
-                    key={foto.titulo}
-                    className="group overflow-hidden rounded-3xl border border-[#8A5A1E]/25 bg-[#F5F1E8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#134E8E]"
-                  >
-                    <div className="h-1.5 w-full bg-gradient-to-r from-[#102B50] via-[#8A5A1E] to-[#E6C99B]" />
-                    <div className="relative aspect-[16/10] overflow-hidden border-b border-[#8A5A1E]/20 bg-[#E8F2FA]">
-                      <span className="pointer-events-none absolute top-3 left-3 z-10 rounded-full border border-white/25 bg-[#102B50]/90 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-[#E6C99B]">
-                        {foto.codigo}
-                      </span>
-                      <CarruselDosFotos
-                        fotos={fotosDisponibles}
-                        titulo={foto.titulo}
-                        icono={foto.icono}
-                        onAmpliar={setImagenModal}
-                      />
-                    </div>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+                {tarjetasConFotos.map((item) => {
+                  const esSistema = Boolean(item.destacada);
+                  return (
                     <div
-                      onClick={() =>
-                        primeraFoto &&
-                        setImagenModal({ src: primeraFoto, titulo: foto.titulo })
-                      }
-                      className={`flex items-center justify-between gap-3 p-5 ${
-                        primeraFoto ? "cursor-zoom-in" : ""
+                      key={item.id}
+                      onClick={() => handleAbrirSeccion(item.id)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          handleAbrirSeccion(item.id);
+                        }
+                      }}
+                      className={`group flex cursor-pointer flex-col justify-between rounded-[28px] p-6 text-left transition-colors duration-150 ${
+                        esSistema
+                          ? "border-2 border-[#134E8E] bg-[#E8F2FA] hover:bg-[#DCEBFA]"
+                          : "border border-[#8A5A1E]/25 bg-[#FAF8F4] hover:border-[#134E8E] hover:bg-white"
                       }`}
                     >
                       <div>
-                        <h3 className="font-serif text-lg font-extrabold tracking-tight text-[#102B50] group-hover:text-[#134E8E]">
-                          {foto.titulo}
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`inline-block rounded-full px-3 py-1 text-[10px] font-extrabold tracking-wider uppercase ${
+                              esSistema
+                                ? "bg-[#134E8E] text-white"
+                                : "border border-[#8A5A1E]/25 bg-[#F5F1E8] text-[#102B50]"
+                            }`}
+                          >
+                            {esSistema ? "Aplicación en vivo" : "Documentación TFI"}
+                          </span>
+                          <span className="text-xs font-extrabold text-[#8A5A1E]">
+                            {item.id.toUpperCase()}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-3 font-serif text-2xl font-extrabold tracking-tight text-[#0F294A] group-hover:text-[#134E8E]">
+                          {item.titulo}
                         </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-sky-950/75">
-                          {foto.detalle}
+                        <p className="mt-2 text-sm italic leading-relaxed text-[#17466F]">
+                          {item.frase}
+                        </p>
+                        <p className="mt-2.5 text-xs font-semibold text-sky-950/75">
+                          {item.subtitulo}
                         </p>
                       </div>
-                      <span
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#8A5A1E]/25 bg-[#FAF8F4] text-lg text-[#17466F] transition-colors duration-150 group-hover:border-[#102B50] group-hover:bg-[#102B50] group-hover:text-white"
-                        aria-hidden="true"
-                      >
-                        {primeraFoto ? <IconoLupita className="h-4 w-4" /> : "→"}
-                      </span>
+
+                      <div className="mt-5 flex items-center justify-between border-t border-[#8A5A1E]/15 pt-4">
+                        <span className="text-xs font-extrabold text-[#134E8E] uppercase">
+                          {esSistema ? "Abrir sistema" : "Ver índice y temas"}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#102B50] text-xs font-extrabold text-white transition-colors duration-150 group-hover:bg-[#134E8E]"
+                        >
+                          →
+                        </span>
+                      </div>
                     </div>
-                  </article>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           </section>
 
-          <section
-            ref={grillaRef}
-            id="indice-tfi"
-            className="mx-auto max-w-[1380px] scroll-mt-24 px-6 py-12 sm:px-8 lg:px-10"
-          >
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-4 rounded-3xl border border-[#8A5A1E]/25 bg-[#F5F1E8] p-6">
-              <div>
-                <p className="text-xs font-extrabold tracking-widest text-[#8A5A1E] uppercase">
-                  Índice del Trabajo Final Integrador
-                </p>
-                <h2 className="mt-1 font-serif text-2xl font-extrabold tracking-tight text-[#0F294A] sm:text-4xl">
-                  Delmic Azúcar — Avances y Sistema
-                </h2>
+          <section className="mx-auto max-w-[1380px] px-6 py-10 sm:px-8 lg:px-10">
+            <div className="relative rounded-3xl border border-[#8A5A1E]/30 bg-[#F5F1E8] p-6 pt-8 sm:p-8 sm:pt-9">
+              <div className="mx-auto -mt-12 mb-3 flex w-fit items-center gap-2.5 rounded-full border border-[#E6C99B]/50 bg-[#102B50] px-4 py-1.5 text-[#E6C99B]">
+                <IconoCanasAzucar className="h-7 w-7" />
+                <span className="text-[10px] font-extrabold tracking-[0.2em] text-[#E6C99B] uppercase">
+                  Raíces de Concepción · Tucumán
+                </span>
               </div>
-              <p className="text-sm text-sky-950/80">
-                Seleccioná un apartado para ver su contenido.
-              </p>
-            </div>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-              {tarjetasConFotos.map((tarjeta, idx) => (
-                <article
-                  key={tarjeta.id}
-                  onClick={() => handleAbrirSeccion(tarjeta.id)}
-                  className={`group flex cursor-pointer flex-col overflow-hidden rounded-3xl border transition-all duration-200 hover:-translate-y-0.5 ${
-                    tarjeta.destacada
-                      ? "border-[#134E8E] bg-[#F5F1E8] ring-1 ring-[#8A5A1E]/30 hover:bg-[#FAF8F4]"
-                      : "border-[#8A5A1E]/25 bg-[#F5F1E8] hover:border-[#134E8E] hover:bg-[#FAF8F4]"
-                  }`}
-                >
-                  <div
-                    className={`h-1.5 w-full ${
-                      tarjeta.destacada
-                        ? "bg-gradient-to-r from-[#134E8E] via-[#E6C99B] to-[#102B50]"
-                        : "bg-gradient-to-r from-[#102B50] to-[#8A5A1E]"
-                    }`}
-                  />
+              <div className="mb-8 flex flex-wrap items-end justify-between gap-3 border-b border-[#8A5A1E]/20 pb-4">
+                <div>
+                  <p className="text-xs font-extrabold tracking-[0.2em] text-[#8A5A1E] uppercase">
+                    Identidad y Operación
+                  </p>
+                  <h2 className="mt-1 font-serif text-2xl font-extrabold tracking-tight text-[#0F294A] sm:text-3xl">
+                    Quiénes Somos y Cómo Trabajamos
+                  </h2>
+                </div>
+                <span className="rounded-full border border-[#8A5A1E]/25 bg-[#FAF8F4] px-3.5 py-1 text-xs font-extrabold text-[#134E8E]">
+                  Legado Delfín &amp; Micaela
+                </span>
+              </div>
 
-                  <div className="relative aspect-square w-full overflow-hidden border-b border-[#8A5A1E]/20 bg-[#FAF8F4]">
-                    <span className="absolute top-3 left-3 z-10 rounded-full border border-[#E6C99B]/40 bg-[#102B50]/90 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-[#E6C99B]">
-                      {tarjeta.destacada ? "SGA" : `0${idx + 1}`}
-                    </span>
-                    <img
-                      src={tarjeta.fotoInstagram}
-                      alt={tarjeta.titulo}
-                      className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+                <div className="flex flex-col justify-between rounded-3xl border border-[#8A5A1E]/25 bg-[#FAF8F4] p-6">
+                  <div>
+                    <h3 className="font-serif text-xl font-extrabold text-[#0F294A]">
+                      Nuestro Equipo
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-sky-950/85">
+                      Un equipo comprometido que une el trabajo de campo y la operación diaria en
+                      planta con el orden administrativo de la fraccionadora.
+                    </p>
+                  </div>
+                  <div className="mt-5 h-56 overflow-hidden rounded-2xl border border-[#8A5A1E]/20 bg-[#F5F1E8]">
+                    <CarruselDosFotos
+                      fotos={
+                        [
+                          espaciosImagenes["foto-equipo"],
+                          espaciosImagenes["foto-equipo-2"],
+                        ].filter((x): x is string => Boolean(x))
+                      }
+                      titulo="Nuestro Equipo"
+                      icono="👥"
+                      intervaloMs={3000}
+                      onAmpliar={setImagenModal}
                     />
                   </div>
+                </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <h3 className="font-serif text-lg font-extrabold tracking-tight text-[#0F294A] group-hover:text-[#134E8E]">
-                        {tarjeta.titulo}
-                      </h3>
-                      <p className="mt-2 font-serif text-sm italic text-[#0F294A]/90">
-                        {tarjeta.frase}
-                      </p>
-                      <p className="mt-2 text-xs leading-relaxed text-sky-950/75">
-                        {tarjeta.subtitulo}
-                      </p>
-                    </div>
-
-                    <div className="mt-4">
-                      <span
-                        className={`inline-flex rounded-full border px-3.5 py-1 text-xs font-bold transition-colors duration-150 ${
-                          tarjeta.destacada
-                            ? "border-[#134E8E] bg-[#134E8E] text-white group-hover:bg-[#102B50]"
-                            : "border-[#8A5A1E]/25 bg-[#FAF8F4] text-[#134E8E] group-hover:border-[#134E8E] group-hover:bg-[#134E8E] group-hover:text-white"
-                        }`}
-                      >
-                        Abrir →
-                      </span>
-                    </div>
+                <div className="flex flex-col justify-between rounded-3xl border border-[#8A5A1E]/25 bg-[#FAF8F4] p-6">
+                  <div>
+                    <h3 className="font-serif text-xl font-extrabold text-[#0F294A]">
+                      Nuestro Establecimiento
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-sky-950/85">
+                      En Concepción, Tucumán, honramos la historia de Delfín y Micaela cuidando
+                      cada etapa desde la recepción hasta el despacho.
+                    </p>
                   </div>
-                </article>
-              ))}
+                  <div className="mt-5 h-56 overflow-hidden rounded-2xl border border-[#8A5A1E]/20 bg-[#F5F1E8]">
+                    <CarruselDosFotos
+                      fotos={
+                        [
+                          espaciosImagenes["foto-establecimiento"],
+                          espaciosImagenes["foto-establecimiento-2"],
+                        ].filter((x): x is string => Boolean(x))
+                      }
+                      titulo="Nuestro Establecimiento"
+                      icono="🏭"
+                      intervaloMs={3400}
+                      onAmpliar={setImagenModal}
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-between rounded-3xl border border-[#8A5A1E]/25 bg-[#FAF8F4] p-6">
+                  <div>
+                    <h3 className="font-serif text-xl font-extrabold text-[#0F294A]">
+                      Nuestro Proceso
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-sky-950/85">
+                      Recepción en bolsas de 50 kg, fraccionamiento en bolsas de 1 kg, armado de
+                      fardos de 10 kg, control de mermas y registro de ventas.
+                    </p>
+                  </div>
+                  <div className="mt-5 h-56 overflow-hidden rounded-2xl border border-[#8A5A1E]/20 bg-[#F5F1E8]">
+                    <CarruselDosFotos
+                      fotos={
+                        [
+                          espaciosImagenes["foto-proceso"],
+                          espaciosImagenes["foto-proceso-2"],
+                        ].filter((x): x is string => Boolean(x))
+                      }
+                      titulo="Nuestro Proceso"
+                      icono="📦"
+                      intervaloMs={3800}
+                      onAmpliar={setImagenModal}
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
         </>
       )}
+
+      <footer className="mt-10 border-t-2 border-[#E6C99B]/55 bg-[#102B50] text-white">
+        <div className="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-4 px-6 py-7 text-center sm:flex-row sm:px-8 sm:text-left lg:px-10">
+          <div className="flex items-center gap-3">
+            <img
+              src={rutaLogoDelmic}
+              alt="Logo Delmic Azúcar"
+              className="h-11 w-auto max-w-[120px] object-contain"
+            />
+            <div>
+              <p className="font-serif text-base font-extrabold tracking-tight text-white">
+                Delmic Azúcar
+              </p>
+              <p className="text-xs text-sky-200">
+                Concepción, Tucumán · Fraccionadora de Azúcar
+              </p>
+            </div>
+          </div>
+
+          <p className="text-xs text-sky-200/85">
+            Trabajo Final Integrador · Grupo 8 · Comisión 2KA01 · UTN FRT
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
