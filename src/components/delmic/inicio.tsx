@@ -61,6 +61,7 @@ export interface BloqueTema {
   soloImagen?: boolean;
   imagenKey?: string;
   labelImagen?: string;
+  retornoCasoUsoId?: string;
   parrafos?: string[];
   items?: { etiqueta?: string; texto: string; lineas?: string[] }[];
   tabla?: { encabezados: string[]; filas: string[][] };
@@ -68,6 +69,11 @@ export interface BloqueTema {
     textoBoton: string;
     modulo: ModuloSistemaGestion;
     hashDestino: string;
+  };
+  enlaceDiagramaSecuencia?: {
+    texto: string;
+    temaDssId: string;
+    imagenKey: string;
   };
   seccionInternaGantt?: boolean;
   accesoRapidoGantt?: boolean;
@@ -1038,7 +1044,7 @@ const INDICES_TFI: Record<AvanceKey, TemaIndice[]> = {
             },
             {
               etiqueta: "6.2.4. Referencias — [Otros documentos]",
-              texto: "AS_Planilla · DOCUMENTO DE LA EMPRESA.",
+              texto: "AS_Planilla · DOCUMENTO VISIÓN (VERSIÓN 1.0).",
             },
           ],
         },
@@ -1371,6 +1377,11 @@ const INDICES_TFI: Record<AvanceKey, TemaIndice[]> = {
               ],
             },
           ],
+          enlaceDiagramaSecuencia: {
+            texto: "Ver diagrama de secuencia del CU-01",
+            temaDssId: "a3-dss",
+            imagenKey: "a3-dss-cu1",
+          },
           prototipoEnlace: {
             textoBoton: "Ver prototipo funcional en vivo en el sistema",
             modulo: "recepcion",
@@ -1452,6 +1463,11 @@ const INDICES_TFI: Record<AvanceKey, TemaIndice[]> = {
               ],
             },
           ],
+          enlaceDiagramaSecuencia: {
+            texto: "Ver diagrama de secuencia del CU-02",
+            temaDssId: "a3-dss",
+            imagenKey: "a3-dss-cu2",
+          },
           prototipoEnlace: {
             textoBoton: "Ver prototipo funcional en vivo en el sistema",
             modulo: "deposito",
@@ -1539,6 +1555,11 @@ const INDICES_TFI: Record<AvanceKey, TemaIndice[]> = {
               ],
             },
           ],
+          enlaceDiagramaSecuencia: {
+            texto: "Ver diagrama de secuencia del CU-03",
+            temaDssId: "a3-dss",
+            imagenKey: "a3-dss-cu3",
+          },
           prototipoEnlace: {
             textoBoton: "Ver prototipo funcional en vivo en el sistema",
             modulo: "produccion",
@@ -1632,6 +1653,11 @@ const INDICES_TFI: Record<AvanceKey, TemaIndice[]> = {
               ],
             },
           ],
+          enlaceDiagramaSecuencia: {
+            texto: "Ver diagrama de secuencia del CU-04",
+            temaDssId: "a3-dss",
+            imagenKey: "a3-dss-cu4",
+          },
           prototipoEnlace: {
             textoBoton: "Ver prototipo funcional en vivo en el sistema",
             modulo: "merma",
@@ -1720,6 +1746,11 @@ const INDICES_TFI: Record<AvanceKey, TemaIndice[]> = {
               ],
             },
           ],
+          enlaceDiagramaSecuencia: {
+            texto: "Ver diagrama de secuencia del CU-05",
+            temaDssId: "a3-dss",
+            imagenKey: "a3-dss-cu5",
+          },
           prototipoEnlace: {
             textoBoton: "Ver prototipo funcional en vivo en el sistema",
             modulo: "ventas",
@@ -1799,6 +1830,11 @@ const INDICES_TFI: Record<AvanceKey, TemaIndice[]> = {
               ],
             },
           ],
+          enlaceDiagramaSecuencia: {
+            texto: "Ver diagrama de secuencia del CU-06",
+            temaDssId: "a3-dss",
+            imagenKey: "a3-dss-cu6",
+          },
           prototipoEnlace: {
             textoBoton: "Ver prototipo funcional en vivo en el sistema",
             modulo: "reporte",
@@ -1913,36 +1949,42 @@ const INDICES_TFI: Record<AvanceKey, TemaIndice[]> = {
           ],
           imagenKey: "a3-dss-cu1",
           labelImagen: "DSS Caso de Uso 1: Registrar Recepción de Materia Prima",
+          retornoCasoUsoId: "a3-cu-1",
         },
         {
           subtitulo: "DSS – Caso de uso 2: Emitir Comprobante de Recepción y Asignar Depósito",
           soloImagen: true,
           imagenKey: "a3-dss-cu2",
           labelImagen: "DSS Caso de Uso 2: Emitir Comprobante de Recepción y Asignar Depósito",
+          retornoCasoUsoId: "a3-cu-2",
         },
         {
           subtitulo: "DSS – Caso de uso 3: Registrar Fraccionamiento y Producción de Fardos",
           soloImagen: true,
           imagenKey: "a3-dss-cu3",
           labelImagen: "DSS Caso de Uso 3: Registrar Fraccionamiento y Producción de Fardos",
+          retornoCasoUsoId: "a3-cu-3",
         },
         {
           subtitulo: "DSS – Caso de uso 4: Registrar Baja por Avería o Merma",
           soloImagen: true,
           imagenKey: "a3-dss-cu4",
           labelImagen: "DSS Caso de Uso 4: Registrar Baja por Avería o Merma",
+          retornoCasoUsoId: "a3-cu-4",
         },
         {
           subtitulo: "DSS – Caso de Uso 5: <Registrar Venta de Fardos de 10 kg>",
           soloImagen: true,
           imagenKey: "a3-dss-cu5",
           labelImagen: "DSS Caso de Uso 5: Registrar Venta de Fardos de 10 kg",
+          retornoCasoUsoId: "a3-cu-5",
         },
         {
           subtitulo: "DSS – Caso de Uso 6: <Emitir Reporte Estratégico>",
           soloImagen: true,
           imagenKey: "a3-dss-cu6",
           labelImagen: "DSS Caso de Uso 6: Emitir Reporte Estratégico",
+          retornoCasoUsoId: "a3-cu-6",
         },
       ],
     },
@@ -3737,17 +3779,22 @@ function ModalVisorImagen({
 }
 
 function EspacioImagen({
+  id,
   label,
   src,
   onAmpliar,
 }: {
+  id?: string;
   label: string;
   src?: string;
   onAmpliar?: (imagen: ImagenModalData) => void;
 }) {
   if (src) {
     return (
-      <figure className="group relative overflow-hidden rounded-2xl border border-[#8A5A1E]/25 bg-[#F5F1E8] p-3">
+      <figure
+        id={id}
+        className="group relative scroll-mt-28 overflow-hidden rounded-2xl border border-[#8A5A1E]/25 bg-[#F5F1E8] p-3"
+      >
         <div className="relative">
           <img
             src={src}
@@ -3774,7 +3821,10 @@ function EspacioImagen({
   }
 
   return (
-    <div className="flex min-h-[190px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#8A5A1E]/35 bg-[#F5F1E8] px-6 py-8 text-center">
+    <div
+      id={id}
+      className="flex min-h-[190px] scroll-mt-28 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#8A5A1E]/35 bg-[#F5F1E8] px-6 py-8 text-center"
+    >
       <span className="rounded-full border border-[#8A5A1E]/25 bg-[#FAF8F4] px-3.5 py-1 text-[11px] font-extrabold tracking-wider text-[#134E8E] uppercase">
         Espacio reservado para imagen
       </span>
@@ -4203,6 +4253,9 @@ export default function Inicio({
   );
   const [irAIndiceAlVolver, setIrAIndiceAlVolver] = useState<boolean>(false);
   const [scrollAGanttPendiente, setScrollAGanttPendiente] = useState<boolean>(false);
+  const [scrollImagenPendienteId, setScrollImagenPendienteId] = useState<string | null>(null);
+  const [temaOrigenDssId, setTemaOrigenDssId] = useState<string | null>(null);
+  const [dssResaltadoKey, setDssResaltadoKey] = useState<string | null>(null);
 
   const [buscadorAbierto, setBuscadorAbierto] = useState<boolean>(false);
   const [consultaBusqueda, setConsultaBusqueda] = useState<string>("");
@@ -4247,6 +4300,19 @@ export default function Inicio({
       });
     }
   }, [scrollAGanttPendiente, seccionActiva, temaSeleccionadoId]);
+
+  useEffect(() => {
+    if (!scrollImagenPendienteId || temaSeleccionadoId !== "a3-dss") return;
+    const idObjetivo = scrollImagenPendienteId;
+    setScrollImagenPendienteId(null);
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        document
+          .getElementById(idObjetivo)
+          ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 60);
+    });
+  }, [scrollImagenPendienteId, temaSeleccionadoId]);
 
   useEffect(() => {
     const handleKeyGlobal = (e: KeyboardEvent) => {
@@ -4350,6 +4416,8 @@ export default function Inicio({
   const handleSeleccionarResultadoBusqueda = (res: ResultadoBusqueda) => {
     setSeccionActiva(res.seccion);
     setTemaSeleccionadoId(res.temaId);
+    setTemaOrigenDssId(null);
+    setDssResaltadoKey(null);
     setOrigenRetorno(null);
     setBuscadorAbierto(false);
     setConsultaBusqueda("");
@@ -4379,6 +4447,8 @@ export default function Inicio({
     const veniaDeAvance = esKeyAvance(seccionActiva);
     setSeccionActiva("inicio");
     setTemaSeleccionadoId(null);
+    setTemaOrigenDssId(null);
+    setDssResaltadoKey(null);
     setOrigenRetorno(null);
     onSeleccionarSeccion?.("inicio", moduloSistema, null);
 
@@ -4394,12 +4464,16 @@ export default function Inicio({
 
   const handleVolverAIndice = () => {
     setTemaSeleccionadoId(null);
+    setTemaOrigenDssId(null);
+    setDssResaltadoKey(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleAbrirSeccion = (id: SeccionActivaInicio) => {
     setSeccionActiva(id);
     setTemaSeleccionadoId(null);
+    setTemaOrigenDssId(null);
+    setDssResaltadoKey(null);
     setOrigenRetorno(null);
     setIrAIndiceAlVolver(false);
     onSeleccionarSeccion?.(id, moduloSistema, null);
@@ -4409,6 +4483,8 @@ export default function Inicio({
   const handleAbrirTemaDirecto = (avance: AvanceKey, temaId: string) => {
     setSeccionActiva(avance);
     setTemaSeleccionadoId(temaId);
+    setTemaOrigenDssId(null);
+    setDssResaltadoKey(null);
     setOrigenRetorno(null);
     setIrAIndiceAlVolver(false);
     onSeleccionarSeccion?.(avance, moduloSistema, null);
@@ -4418,6 +4494,8 @@ export default function Inicio({
   const handleIrAGanttGlobal = () => {
     setSeccionActiva("avance-4");
     setTemaSeleccionadoId("a4-2");
+    setTemaOrigenDssId(null);
+    setDssResaltadoKey(null);
     setOrigenRetorno(null);
     setScrollAGanttPendiente(true);
     onSeleccionarSeccion?.("avance-4", moduloSistema, null);
@@ -4439,6 +4517,8 @@ export default function Inicio({
     setSeccionActiva("sistema-gestion");
     setModuloSistema(modulo);
     setTemaSeleccionadoId(null);
+    setTemaOrigenDssId(null);
+    setDssResaltadoKey(null);
     onSeleccionarSeccion?.("sistema-gestion", modulo, origen);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -4493,6 +4573,8 @@ export default function Inicio({
 
   const handleIrAlProximo = () => {
     if (!esAvance || temasActuales.length === 0) return;
+    setTemaOrigenDssId(null);
+    setDssResaltadoKey(null);
     if (indiceTemaActual < 0) setTemaSeleccionadoId(temasActuales[0].id);
     else if (esUltimoTema) setTemaSeleccionadoId(null);
     else setTemaSeleccionadoId(temasActuales[indiceTemaActual + 1].id);
@@ -4501,6 +4583,8 @@ export default function Inicio({
 
   const handleIrAlAnterior = () => {
     if (!esAvance || indiceTemaActual < 0) return;
+    setTemaOrigenDssId(null);
+    setDssResaltadoKey(null);
     setTemaSeleccionadoId(
       indiceTemaActual === 0 ? null : temasActuales[indiceTemaActual - 1].id
     );
@@ -4761,6 +4845,8 @@ export default function Inicio({
                 temaActivoId={temaActivo.id}
                 compacta
                 onSeleccionarTema={(idTema) => {
+                  setTemaOrigenDssId(null);
+                  setDssResaltadoKey(null);
                   setTemaSeleccionadoId(idTema);
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
@@ -4808,37 +4894,67 @@ export default function Inicio({
 
                     {bloque.items && bloque.items.length > 0 && (
                       <ul className="space-y-3">
-                        {bloque.items.map((it, iIdx) => (
-                          <li
-                            key={iIdx}
-                            className="rounded-2xl border border-[#8A5A1E]/20 bg-[#FAF8F4] px-5 py-3.5"
-                          >
-                            {it.etiqueta && (
-                              <strong className="block font-bold text-[#0F294A]">
-                                {it.etiqueta}
-                              </strong>
-                            )}
-                            {it.texto && (
-                              <span className={it.etiqueta ? "mt-1 block" : ""}>
-                                {it.texto}
-                              </span>
-                            )}
-                            {it.lineas && it.lineas.length > 0 && (
-                              <div className="mt-2 space-y-1.5 border-t border-[#8A5A1E]/15 pt-2.5 text-sky-950/90">
-                                {it.lineas.map((linea, lIdx) => (
-                                  <p key={lIdx} className="leading-snug">
-                                    {linea}
-                                  </p>
-                                ))}
-                              </div>
-                            )}
-                          </li>
-                        ))}
+                        {bloque.items.map((it, iIdx) => {
+                          const esFlujoEventos =
+                            /flujo de eventos|escenario principal de exito/i.test(
+                              normalizarTexto(it.etiqueta ?? "")
+                            );
+                          return (
+                            <li
+                              key={iIdx}
+                              className="rounded-2xl border border-[#8A5A1E]/20 bg-[#FAF8F4] px-5 py-3.5"
+                            >
+                              {it.etiqueta && (
+                                <strong className="block font-bold text-[#0F294A]">
+                                  {it.etiqueta}
+                                </strong>
+                              )}
+                              {it.texto && (
+                                <span className={it.etiqueta ? "mt-1 block" : ""}>
+                                  {it.texto}
+                                </span>
+                              )}
+                              {it.lineas && it.lineas.length > 0 && (
+                                <div className="mt-2 space-y-1.5 border-t border-[#8A5A1E]/15 pt-2.5 text-sky-950/90">
+                                  {it.lineas.map((linea, lIdx) => (
+                                    <p key={lIdx} className="leading-snug">
+                                      {linea}
+                                    </p>
+                                  ))}
+                                </div>
+                              )}
+                              {esFlujoEventos && bloque.enlaceDiagramaSecuencia && (
+                                <div className="mt-3 flex justify-end border-t border-[#8A5A1E]/15 pt-2.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setTemaOrigenDssId(temaActivo.id);
+                                      setDssResaltadoKey(
+                                        bloque.enlaceDiagramaSecuencia!.imagenKey
+                                      );
+                                      setTemaSeleccionadoId(
+                                        bloque.enlaceDiagramaSecuencia!.temaDssId
+                                      );
+                                      setScrollImagenPendienteId(
+                                        bloque.enlaceDiagramaSecuencia!.imagenKey
+                                      );
+                                    }}
+                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#8A5A1E]/30 bg-[#F5F1E8] px-3.5 py-1.5 text-xs font-extrabold text-[#134E8E] transition-colors duration-150 hover:border-[#134E8E] hover:bg-[#134E8E] hover:text-white"
+                                  >
+                                    <span>{bloque.enlaceDiagramaSecuencia.texto}</span>
+                                    <span aria-hidden="true">→</span>
+                                  </button>
+                                </div>
+                              )}
+                            </li>
+                          );
+                        })}
                       </ul>
                     )}
 
                     {(bloque.soloImagen || bloque.imagenKey) && (
                       <EspacioImagen
+                        id={bloque.imagenKey}
                         label={bloque.labelImagen ?? bloque.subtitulo}
                         src={
                           bloque.imagenKey
@@ -4848,6 +4964,36 @@ export default function Inicio({
                         onAmpliar={setImagenModal}
                       />
                     )}
+
+                    {temaActivo.id === "a3-dss" &&
+                      bloque.retornoCasoUsoId &&
+                      (!temaOrigenDssId ||
+                        !dssResaltadoKey ||
+                        bloque.imagenKey === dssResaltadoKey) && (
+                        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#8A5A1E]/25 bg-[#FAF8F4] px-4 py-3">
+                          <span className="text-xs font-semibold text-sky-950/80">
+                            Ir a la especificación del caso de uso correspondiente:
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const destinoId = bloque.retornoCasoUsoId!;
+                              setTemaOrigenDssId(null);
+                              setDssResaltadoKey(null);
+                              setTemaSeleccionadoId(destinoId);
+                              window.scrollTo({ top: 0, behavior: "smooth" });
+                            }}
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#102B50] px-4 py-2 text-xs font-extrabold text-[#E6C99B] transition-colors duration-150 hover:bg-[#134E8E] hover:text-white"
+                          >
+                            <span aria-hidden="true">←</span>
+                            <span>
+                              Volver al{" "}
+                              {temasActuales.find((t) => t.id === bloque.retornoCasoUsoId)
+                                ?.codigo ?? "Caso de Uso"}
+                            </span>
+                          </button>
+                        </div>
+                      )}
 
                     {bloque.tabla && (
                       <div className="overflow-x-auto rounded-2xl border border-[#8A5A1E]/25 bg-[#FAF8F4]">
@@ -4948,6 +5094,8 @@ export default function Inicio({
                   temas={temasActuales}
                   temaActivoId={null}
                   onSeleccionarTema={(idTema) => {
+                    setTemaOrigenDssId(null);
+                    setDssResaltadoKey(null);
                     setTemaSeleccionadoId(idTema);
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
@@ -4961,6 +5109,8 @@ export default function Inicio({
                   key={tema.id}
                   type="button"
                   onClick={() => {
+                    setTemaOrigenDssId(null);
+                    setDssResaltadoKey(null);
                     setTemaSeleccionadoId(tema.id);
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
@@ -5241,10 +5391,10 @@ export default function Inicio({
                         </p>
                       </div>
                       <span
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#8A5A1E]/25 bg-[#FAF8F4] text-lg text-[#17466F] transition-colors duration-150 group-hover:border-[#102B50] group-hover:bg-[#102B50] group-hover:text-white"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#8A5A1E]/25 bg-[#FAF8F4] text-base"
                         aria-hidden="true"
                       >
-                        {primeraFoto ? <IconoLupita className="h-4 w-4" /> : "→"}
+                        {foto.icono}
                       </span>
                     </div>
                   </article>
@@ -5253,84 +5403,119 @@ export default function Inicio({
             </div>
           </section>
 
-          <section
+          <main
             ref={grillaRef}
-            id="indice-tfi"
             className="mx-auto max-w-[1380px] scroll-mt-24 px-6 py-12 sm:px-8 lg:px-10"
           >
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-4 rounded-3xl border border-[#8A5A1E]/25 bg-[#F5F1E8] p-6">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#8A5A1E]/20 pb-4">
               <div>
-                <p className="text-xs font-extrabold tracking-widest text-[#8A5A1E] uppercase">
-                  Índice del Trabajo Final Integrador
+                <p className="text-xs font-extrabold tracking-[0.2em] text-[#8A5A1E] uppercase">
+                  Trabajo Final Integrador · Recorrido Completo
                 </p>
-                <h2 className="mt-1 font-serif text-2xl font-extrabold tracking-tight text-[#0F294A] sm:text-4xl">
-                  Delmic Azúcar — Avances y Sistema
+                <h2 className="mt-1 font-serif text-2xl font-extrabold tracking-tight text-[#0F294A] sm:text-3xl">
+                  Estructura del TFI
                 </h2>
               </div>
-              <p className="text-sm text-sky-950/80">
-                Seleccioná un apartado para ver su contenido.
-              </p>
+              <span className="rounded-full border border-[#8A5A1E]/25 bg-[#F5F1E8] px-4 py-1.5 text-xs font-bold text-[#0C4A6E]">
+                4 Avances + Sistema de Gestión
+              </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
               {tarjetasConFotos.map((tarjeta, idx) => (
-                <article
+                <button
                   key={tarjeta.id}
+                  type="button"
                   onClick={() => handleAbrirSeccion(tarjeta.id)}
-                  className={`group flex cursor-pointer flex-col overflow-hidden rounded-3xl border transition-all duration-200 hover:-translate-y-0.5 ${
+                  className={`group flex h-full cursor-pointer flex-col overflow-hidden rounded-[28px] border text-left transition-all duration-200 hover:-translate-y-0.5 lg:col-span-1 ${
                     tarjeta.destacada
-                      ? "border-[#134E8E] bg-[#F5F1E8] ring-1 ring-[#8A5A1E]/30 hover:bg-[#FAF8F4]"
-                      : "border-[#8A5A1E]/25 bg-[#F5F1E8] hover:border-[#134E8E] hover:bg-[#FAF8F4]"
+                      ? "border-2 border-[#134E8E] bg-[#F5F1E8] hover:border-[#0D3B6E]"
+                      : "border-[#8A5A1E]/25 bg-[#F5F1E8] hover:border-[#134E8E]"
                   }`}
                 >
                   <div
                     className={`h-1.5 w-full ${
                       tarjeta.destacada
-                        ? "bg-gradient-to-r from-[#134E8E] via-[#E6C99B] to-[#102B50]"
-                        : "bg-gradient-to-r from-[#102B50] to-[#8A5A1E]"
+                        ? "bg-gradient-to-r from-[#134E8E] via-[#8A5A1E] to-[#E6C99B]"
+                        : "bg-gradient-to-r from-[#102B50]/80 via-[#8A5A1E]/75 to-[#E6C99B]/80"
                     }`}
                   />
 
-                  <div className="relative aspect-square w-full overflow-hidden border-b border-[#8A5A1E]/20 bg-[#FAF8F4]">
-                    <span className="absolute top-3 left-3 z-10 rounded-full border border-[#E6C99B]/40 bg-[#102B50]/90 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-[#E6C99B]">
+                  <div className="relative h-56 w-full overflow-hidden border-b border-[#8A5A1E]/20 bg-[#E8F2FA] sm:h-60">
+                    {tarjeta.fotoInstagram ? (
+                      <img
+                        src={tarjeta.fotoInstagram}
+                        alt={tarjeta.titulo}
+                        className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center">
+                        <span className="text-xs font-bold text-[#17466F]">
+                          {tarjeta.titulo}
+                        </span>
+                      </div>
+                    )}
+
+                    <span className="pointer-events-none absolute top-3 left-3 rounded-full border border-white/25 bg-[#102B50]/90 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-[#E6C99B]">
                       {tarjeta.destacada ? "SGA" : `0${idx + 1}`}
                     </span>
-                    <img
-                      src={tarjeta.fotoInstagram}
-                      alt={tarjeta.titulo}
-                      className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
+
+                    {tarjeta.destacada && (
+                      <span className="pointer-events-none absolute top-3 right-3 rounded-full border border-[#E6C99B]/40 bg-[#134E8E] px-2.5 py-0.5 text-[9px] font-extrabold tracking-wider text-white uppercase">
+                        Sistema en vivo
+                      </span>
+                    )}
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <h3 className="font-serif text-lg font-extrabold tracking-tight text-[#0F294A] group-hover:text-[#134E8E]">
+                      <h3 className="font-serif text-lg font-extrabold tracking-tight text-[#0F294A] transition-colors duration-150 group-hover:text-[#134E8E]">
                         {tarjeta.titulo}
                       </h3>
-                      <p className="mt-2 font-serif text-sm italic text-[#0F294A]/90">
+                      <p className="mt-2 text-xs italic leading-relaxed text-[#0C4A6E] sm:text-sm">
                         {tarjeta.frase}
                       </p>
-                      <p className="mt-2 text-xs leading-relaxed text-sky-950/75">
+                      <p className="mt-1.5 text-xs leading-snug text-sky-950/75">
                         {tarjeta.subtitulo}
                       </p>
                     </div>
 
-                    <div className="mt-4">
-                      <span
-                        className={`inline-flex rounded-full border px-3.5 py-1 text-xs font-bold transition-colors duration-150 ${
-                          tarjeta.destacada
-                            ? "border-[#134E8E] bg-[#134E8E] text-white group-hover:bg-[#102B50]"
-                            : "border-[#8A5A1E]/25 bg-[#FAF8F4] text-[#134E8E] group-hover:border-[#134E8E] group-hover:bg-[#134E8E] group-hover:text-white"
-                        }`}
-                      >
-                        Abrir →
+                    <div className="mt-4 flex items-center justify-between pt-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8A5A1E]/20 bg-[#FAF8F4] px-3.5 py-1 text-[11px] font-bold tracking-wider text-[#0C4A6E] uppercase transition-colors duration-150 group-hover:border-[#134E8E] group-hover:bg-[#134E8E] group-hover:text-white">
+                        <span>
+                          {tarjeta.destacada ? "Abrir sistema" : "Explorar avance"}
+                        </span>
+                        <span aria-hidden="true">→</span>
                       </span>
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 rounded-full bg-[#8A5A1E]/60 transition-colors duration-150 group-hover:bg-[#134E8E]"
+                      />
                     </div>
                   </div>
-                </article>
+                </button>
               ))}
             </div>
-          </section>
+          </main>
+
+          <footer className="mt-4 border-t-2 border-[#E6C99B]/55 bg-[#102B50] text-white">
+            <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-4 px-6 py-6 text-xs sm:px-8 lg:px-10">
+              <div className="flex items-center gap-3">
+                <IconoCanasAzucar className="h-8 w-8 shrink-0" />
+                <div>
+                  <p className="font-serif text-sm font-bold text-white">
+                    Delmic Azúcar · Fraccionadora
+                  </p>
+                  <p className="text-[11px] text-[#E6C99B]">
+                    Concepción, Tucumán · Legado de Delfín y Micaela
+                  </p>
+                </div>
+              </div>
+              <p className="text-[11px] text-sky-200">
+                UTN · FRT · Comisión 2KA01 · Grupo 8 — Trabajo Final Integrador
+              </p>
+            </div>
+          </footer>
         </>
       )}
     </div>
