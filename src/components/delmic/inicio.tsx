@@ -2799,6 +2799,208 @@ const INDICES_TFI: Record<AvanceKey, TemaIndice[]> = {
   ],
 };
 
+function NavRapidaTFI({
+  seccionActiva,
+  temaActivoId,
+  onSeleccionarSeccion,
+  onSeleccionarTema,
+  onIrAGantt,
+}: {
+  seccionActiva: SeccionActivaInicio;
+  temaActivoId: string | null;
+  onSeleccionarSeccion: (id: SeccionActivaInicio) => void;
+  onSeleccionarTema: (avance: AvanceKey, temaId: string) => void;
+  onIrAGantt: () => void;
+}) {
+  const accesosRapidos: { id: SeccionActivaInicio; etiqueta: string }[] = [
+    { id: "inicio", etiqueta: "Inicio" },
+    { id: "avance-1", etiqueta: "Avance 1" },
+    { id: "avance-2", etiqueta: "Avance 2" },
+    { id: "avance-3", etiqueta: "Avance 3" },
+    { id: "avance-4", etiqueta: "Avance 4" },
+    { id: "sistema-gestion", etiqueta: "Sistema SGA" },
+  ];
+
+  const temasDeSeccion: TemaIndice[] = esKeyAvance(seccionActiva)
+    ? INDICES_TFI[seccionActiva]
+    : [];
+
+  return (
+    <div className="border-b border-[#8A5A1E]/25 bg-[#F5F1E8]">
+      <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-3 px-6 py-2.5 sm:px-8 lg:px-10">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {accesosRapidos.map((item) => {
+            const activa = seccionActiva === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSeleccionarSeccion(item.id)}
+                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-colors duration-150 ${
+                  activa
+                    ? "bg-[#102B50] text-[#E6C99B]"
+                    : "border border-[#8A5A1E]/20 bg-[#FAF8F4] text-[#0F294A] hover:border-[#134E8E] hover:bg-[#E0F2FE]"
+                }`}
+              >
+                {item.etiqueta}
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            onClick={onIrAGantt}
+            className="cursor-pointer rounded-full border border-[#134E8E]/30 bg-[#FAF8F4] px-3.5 py-1.5 text-xs font-extrabold text-[#134E8E] transition-colors duration-150 hover:bg-[#134E8E] hover:text-white"
+          >
+            Gantt ↗
+          </button>
+        </div>
+
+        {esKeyAvance(seccionActiva) && temasDeSeccion.length > 0 ? (
+          <div className="flex items-center gap-2">
+            <label
+              htmlFor="selector-apartado-tfi"
+              className="text-[11px] font-extrabold tracking-wider text-[#8A5A1E] uppercase"
+            >
+              Saltar a tema:
+            </label>
+            <select
+              id="selector-apartado-tfi"
+              value={temaActivoId ?? ""}
+              onChange={(e) => {
+                if (e.target.value) {
+                  onSeleccionarTema(seccionActiva, e.target.value);
+                }
+              }}
+              className="max-w-[230px] cursor-pointer rounded-full border border-[#8A5A1E]/30 bg-[#FAF8F4] px-3.5 py-1.5 text-xs font-bold text-[#0F294A] focus:border-[#134E8E] focus:outline-none sm:max-w-[300px]"
+            >
+              <option value="">— Índice del {seccionActiva.replace("-", " ").toUpperCase()} —</option>
+              {temasDeSeccion.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.codigo} · {t.titulo}
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : (
+          <div className="flex items-center gap-2">
+            <label
+              htmlFor="selector-ir-avance"
+              className="text-[11px] font-extrabold tracking-wider text-[#8A5A1E] uppercase"
+            >
+              Ir directo a:
+            </label>
+            <select
+              id="selector-ir-avance"
+              value=""
+              onChange={(e) => {
+                const val = e.target.value as SeccionActivaInicio | "";
+                if (val) onSeleccionarSeccion(val);
+              }}
+              className="cursor-pointer rounded-full border border-[#8A5A1E]/30 bg-[#FAF8F4] px-3.5 py-1.5 text-xs font-bold text-[#0F294A] focus:border-[#134E8E] focus:outline-none"
+            >
+              <option value="">Elegir apartado...</option>
+              <option value="avance-1">Avance 1 · Empresa y BPD</option>
+              <option value="avance-2">Avance 2 · Visión y Reglas</option>
+              <option value="avance-3">Avance 3 · Casos de Uso y UML</option>
+              <option value="avance-4">Avance 4 · Viabilidad y Gantt</option>
+              <option value="sistema-gestion">Sistema SGA · Prototipo</option>
+            </select>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ListaDesplazableApartados({
+  titulo,
+  temas,
+  temaActivoId,
+  onSeleccionarTema,
+  compacta = false,
+}: {
+  titulo: string;
+  temas: TemaIndice[];
+  temaActivoId: string | null;
+  onSeleccionarTema: (temaId: string) => void;
+  compacta?: boolean;
+}) {
+  const [abierta, setAbierta] = useState<boolean>(true);
+
+  if (temas.length === 0) return null;
+
+  return (
+    <div className="rounded-2xl border border-[#8A5A1E]/25 bg-[#F5F1E8] p-4">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#8A5A1E]" />
+          <h3 className="font-serif text-sm font-extrabold tracking-tight text-[#0F294A] sm:text-base">
+            {titulo}
+          </h3>
+          <span className="rounded-full border border-[#8A5A1E]/20 bg-[#FAF8F4] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#134E8E]">
+            {temas.length}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setAbierta((prev) => !prev)}
+          className="cursor-pointer rounded-full border border-[#8A5A1E]/25 bg-[#FAF8F4] px-3 py-1 text-[11px] font-bold text-[#0F294A] transition-colors duration-150 hover:bg-[#E0F2FE]"
+        >
+          {abierta ? "Ocultar lista" : "Ver lista"}
+        </button>
+      </div>
+
+      {abierta && (
+        <ul
+          className={`mt-3 divide-y divide-[#8A5A1E]/15 overflow-y-auto rounded-xl border border-[#8A5A1E]/20 bg-[#FAF8F4] ${
+            compacta ? "max-h-48" : "max-h-64"
+          }`}
+        >
+          {temas.map((tema) => {
+            const esActual = tema.id === temaActivoId;
+            return (
+              <li key={tema.id}>
+                <button
+                  type="button"
+                  onClick={() => onSeleccionarTema(tema.id)}
+                  className={`flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-left text-xs transition-colors duration-150 sm:text-sm ${
+                    esActual
+                      ? "bg-[#102B50] font-extrabold text-[#E6C99B]"
+                      : "text-[#0F294A] hover:bg-[#E0F2FE]/70"
+                  }`}
+                >
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    <span
+                      className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[11px] font-extrabold ${
+                        esActual
+                          ? "bg-[#E6C99B] text-[#102B50]"
+                          : "bg-[#F5F1E8] text-[#134E8E]"
+                      }`}
+                    >
+                      {tema.codigo}
+                    </span>
+                    <span className="truncate">{tema.titulo}</span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`shrink-0 text-xs font-bold ${
+                      esActual ? "text-[#E6C99B]" : "text-[#134E8E]"
+                    }`}
+                  >
+                    {esActual ? "Actual" : "→"}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function PanelPrototipoModulo({
   modulo,
   onCambiarModulo,
@@ -4000,6 +4202,7 @@ export default function Inicio({
     origenExterno ?? null
   );
   const [irAIndiceAlVolver, setIrAIndiceAlVolver] = useState<boolean>(false);
+  const [scrollAGanttPendiente, setScrollAGanttPendiente] = useState<boolean>(false);
 
   const [buscadorAbierto, setBuscadorAbierto] = useState<boolean>(false);
   const [consultaBusqueda, setConsultaBusqueda] = useState<string>("");
@@ -4032,6 +4235,18 @@ export default function Inicio({
       grillaRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }, [seccionActiva, irAIndiceAlVolver]);
+
+  useEffect(() => {
+    if (!scrollAGanttPendiente) return;
+    if (seccionActiva === "avance-4" && temaSeleccionadoId === "a4-2") {
+      setScrollAGanttPendiente(false);
+      requestAnimationFrame(() => {
+        document
+          .getElementById("seccion-diagrama-gantt")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }, [scrollAGanttPendiente, seccionActiva, temaSeleccionadoId]);
 
   useEffect(() => {
     const handleKeyGlobal = (e: KeyboardEvent) => {
@@ -4189,6 +4404,23 @@ export default function Inicio({
     setIrAIndiceAlVolver(false);
     onSeleccionarSeccion?.(id, moduloSistema, null);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleAbrirTemaDirecto = (avance: AvanceKey, temaId: string) => {
+    setSeccionActiva(avance);
+    setTemaSeleccionadoId(temaId);
+    setOrigenRetorno(null);
+    setIrAIndiceAlVolver(false);
+    onSeleccionarSeccion?.(avance, moduloSistema, null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleIrAGanttGlobal = () => {
+    setSeccionActiva("avance-4");
+    setTemaSeleccionadoId("a4-2");
+    setOrigenRetorno(null);
+    setScrollAGanttPendiente(true);
+    onSeleccionarSeccion?.("avance-4", moduloSistema, null);
   };
 
   const handleAbrirPrototipoEnSistema = (
@@ -4430,6 +4662,14 @@ export default function Inicio({
               )}
             </div>
           </div>
+
+          <NavRapidaTFI
+            seccionActiva={seccionActiva}
+            temaActivoId={temaSeleccionadoId}
+            onSeleccionarSeccion={handleAbrirSeccion}
+            onSeleccionarTema={handleAbrirTemaDirecto}
+            onIrAGantt={handleIrAGanttGlobal}
+          />
         </header>
       )}
 
@@ -4510,6 +4750,21 @@ export default function Inicio({
                 <span>{esUltimoTema ? "Volver al índice" : "Próximo"}</span>
                 <span aria-hidden="true">→</span>
               </button>
+            </div>
+
+            <div className="mb-6">
+              <ListaDesplazableApartados
+                titulo={`Apartados de ${
+                  tarjetasConFotos.find((t) => t.id === seccionActiva)?.titulo ?? ""
+                }`}
+                temas={temasActuales}
+                temaActivoId={temaActivo.id}
+                compacta
+                onSeleccionarTema={(idTema) => {
+                  setTemaSeleccionadoId(idTema);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+              />
             </div>
 
             <article className="rounded-3xl border border-[#8A5A1E]/25 bg-[#F5F1E8] p-6 sm:p-8 lg:p-10">
@@ -4684,8 +4939,20 @@ export default function Inicio({
                 {tarjetasConFotos.find((t) => t.id === seccionActiva)?.titulo} — Índice
               </h1>
               <p className="mt-1.5 text-sm text-sky-950/80">
-                Tocá un apartado para abrir su contenido completo.
+                Tocá un apartado para abrir su contenido completo o usá la lista desplazable.
               </p>
+
+              <div className="mt-5">
+                <ListaDesplazableApartados
+                  titulo="Lista desplazable de apartados"
+                  temas={temasActuales}
+                  temaActivoId={null}
+                  onSeleccionarTema={(idTema) => {
+                    setTemaSeleccionadoId(idTema);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                />
+              </div>
             </div>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
