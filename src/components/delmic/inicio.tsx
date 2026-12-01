@@ -1993,103 +1993,87 @@ const INDICES_TFI: Record<AvanceKey, TemaIndice[]> = {
       codigo: "II.6",
       titulo: "Contratos de operación",
       resumen:
-        "Contratos 1 a 11: operación, referencia cruzada, precondiciones y postcondiciones.",
+        "Contratos de operación (1 a 9) con Operación, Referencia Cruzada, Precondiciones y Postcondiciones.",
       bloques: [
         {
           subtitulo: "6. Contratos de operación",
           parrafos: [
             "Describen qué cambió en los objetos del Modelo del Dominio después de ejecutar cada operación del sistema.",
           ],
-          items: [
-            {
-              etiqueta: "Contrato 1 — confirmarRecepcion () [CU-01]",
-              texto: "",
-              lineas: [
-                "Precondición: remito ingresado y validado.",
-                'Postcondiciones: se crea instancia de RemitoRecepcion asociada a ProveedorIngenio; FechaRecepcion = fecha actual; se crea LoteMateriaPrima asociado a RemitoRecepcion con CantBolsas50kg, PesoTotalKg calculado y EstadoLote = "Pendiente de Ubicación".',
+          tabla: {
+            encabezados: [
+              "Contrato",
+              "Operación",
+              "Ref. Cruzada",
+              "Precondiciones",
+              "Postcondiciones",
+            ],
+            filas: [
+              [
+                "Contrato 1",
+                "confirmarRecepcion ()",
+                "CU-01",
+                "Remito ingresado y validado.",
+                'Se crea instancia de RemitoRecepcion asociada a ProveedorIngenio; FechaRecepcion = fecha actual; se crea LoteMateriaPrima asociado a RemitoRecepcion con CantBolsas50kg, PesoTotalKg calculado y EstadoLote = "Pendiente de Ubicación".',
               ],
-            },
-            {
-              etiqueta: "Contrato 2 — asignarUbicacion() [CU-02]",
-              texto: "",
-              lineas: [
-                "Precondición: lote pendiente de ubicación y capacidad disponible en depósito.",
-                'Postcondición: LoteMateriaPrima se asocia a Depósito; EstadoLote = "Almacenado"; se crea ComprobanteRecepcion asociado a LoteMateriaPrima con FechaAsignacion = fecha actual y LegajoOperario del operario de turno.',
+              [
+                "Contrato 2",
+                "asignarUbicacion()",
+                "CU-02",
+                "Lote pendiente de ubicación y capacidad disponible en depósito.",
+                'LoteMateriaPrima se asocia a Depósito; EstadoLote = "Almacenado"; se crea ComprobanteRecepcion asociado a LoteMateriaPrima con FechaAsignacion = fecha actual y LegajoOperario del operario de turno.',
               ],
-            },
-            {
-              etiqueta: "Contrato 3 — ingresarDatos(turno, codigoLote, cantVolcada, cantFardos) [CU-03]",
-              texto: "",
-              lineas: [
-                "Precondiciones: existe LoteMateriaPrima con nroLote = codigoLote y stockActualBolsas ≥ cantVolcada.",
-                "Postcondiciones: se crea OrdenProduccion (op) con fecha actual, turno y bolsas50kgConsumidas = cantVolcada; se resta cantVolcada a LoteMateriaPrima.stockActualBolsas; se crea LoteProductoTerminado (lpt) con fechaEnvasado actual y cantFardosDisp10kg = cantFardos; op se asocia a LoteMateriaPrima, lpt y MaquinaFraccionadora.",
+              [
+                "Contrato 3",
+                "ingresarDatos(turno, codigoLote, cantVolcada, cantFardos)",
+                "CU-03",
+                "Existe LoteMateriaPrima con nroLote = codigoLote y stockActualBolsas ≥ cantVolcada.",
+                "Se crea OrdenProduccion (op) con fecha actual, turno y bolsas50kgConsumidas = cantVolcada; se resta cantVolcada a LoteMateriaPrima.stockActualBolsas; se crea LoteProductoTerminado (lpt) con fechaEnvasado actual y cantFardosDisp10kg = cantFardos; op se asocia a LoteMateriaPrima, lpt y MaquinaFraccionadora.",
               ],
-            },
-            {
-              etiqueta: "Contrato 4 — ingresarDatosBaja(lote, cantidadKg, motivo) [CU-04]",
-              texto: "",
-              lineas: [
-                "Precondiciones: existe lote indicado con stock ≥ cantidadKg.",
-                "Postcondiciones: se crea instancia b de BajaPorAveria pendiente de autorización con fecha actual, motivo y cantidadBajaKg, asociada al lote afectado.",
+              [
+                "Contrato 4",
+                "ingresarDatosBaja(lote, cantidadKg, motivo)",
+                "CU-04",
+                "Existe lote indicado con stock ≥ cantidadKg.",
+                "Se crea instancia b de BajaPorAveria pendiente de autorización con fecha actual, motivo y cantidadBajaKg, asociada al lote afectado.",
               ],
-            },
-            {
-              etiqueta: "Contrato 5 — ingresarCredenciales(legajo, pin) [CU-04]",
-              texto: "",
-              lineas: [
-                "Precondiciones: existe instancia b de BajaPorAveria pendiente y legajo/PIN corresponden a Supervisor habilitado.",
-                "Postcondiciones: b.autorizadoPor = legajo; se descuenta cantidadBajaKg del stock del lote afectado sin quedar negativo; baja b registrada definitivamente.",
+              [
+                "Contrato 5",
+                "ingresarCredenciales(legajo, pin)",
+                "CU-04",
+                "Existe instancia b de BajaPorAveria pendiente y legajo/PIN corresponden a Supervisor habilitado.",
+                "b.autorizadoPor = legajo; se descuenta cantidadBajaKg del stock del lote afectado sin quedar negativo; baja b registrada definitivamente.",
               ],
-            },
-            {
-              etiqueta: "Contrato 6 — iniciarRegistroVenta() [CU-05]",
-              texto: "",
-              lineas: [
-                "Precondiciones: Personal de Finanzas autenticado.",
-                "Postcondiciones: se crea instancia de Venta con FechaVenta = Fecha Actual y asociada a PersonalFinanzas.",
+              [
+                "Contrato 6",
+                "iniciarRegistroVenta()",
+                "CU-05",
+                "Personal de Finanzas autenticado.",
+                "Se crea instancia de Venta con FechaVenta = Fecha Actual y asociada a PersonalFinanzas.",
               ],
-            },
-            {
-              etiqueta: "Contrato 7 — ingresarDatosVenta(datosCliente, cantidadFardos10Kg, formaPago) [CU-05]",
-              texto: "",
-              lineas: [
-                "Precondiciones: venta en curso.",
-                "Postcondiciones: Venta se asocia con Cliente (existente o nuevo); CantidadFardos10Kg y FormaPago actualizados; Venta asociada con ProductoTerminado (fardos de 10 kg).",
+              [
+                "Contrato 7",
+                "ingresarDatosVenta(datosCliente, cantidadFardos10Kg, formaPago)",
+                "CU-05",
+                "Venta en curso.",
+                "Venta se asocia con Cliente (existente o nuevo); CantidadFardos10Kg y FormaPago actualizados; Venta asociada con ProductoTerminado (fardos de 10 kg).",
               ],
-            },
-            {
-              etiqueta: "Contrato 8 — registrarVenta() [CU-05]",
-              texto: "",
-              lineas: [
-                "Precondiciones: venta en curso con cliente, cantidad y forma de pago ingresados, y cantidad solicitada ≤ stock disponible.",
-                "Postcondiciones: ImporteTotal = cantidadFardos10Kg × precio por fardo; se crea IngresoEconomico asociado a Venta; StockFardos disminuye según cantidad vendida; FechaUltimaActualizacion de Inventario = Fecha Actual; se crea ComprobanteVenta asociado a Venta.",
+              [
+                "Contrato 8",
+                "registrarVenta()",
+                "CU-05",
+                "Venta en curso con cliente, cantidad y forma de pago ingresados, y cantidad solicitada ≤ stock disponible.",
+                "ImporteTotal = cantidadFardos10Kg × precio por fardo; se crea IngresoEconomico asociado a Venta; StockFardos disminuye según cantidad vendida; FechaUltimaActualizacion de Inventario = Fecha Actual; se crea ComprobanteVenta asociado a Venta.",
               ],
-            },
-            {
-              etiqueta: "Contrato 9 — ingresarParametrosConsulta(fechaDesde, fechaHasta, indicadores) [CU-06]",
-              texto: "",
-              lineas: [
-                "Precondiciones: Gerente General autenticado y existen registros en el rango de fechas.",
-                'Postcondiciones: se crea PlanillaAdministrativa con TipoOperacion = "Reporte Estratégico Unificado", Observaciones con resumen de LoteMateriaPrima, LoteProductoTerminado, BajaPorAveria y Venta, asociada a dichas entidades.',
+              [
+                "Contrato 9",
+                "generarReporteEstrategico(fechaDesde, fechaHasta, indicadores, formatoSalida)",
+                "CU-06",
+                "Gerente General autenticado y existen movimientos en las fechas ingresadas.",
+                'Se crea PlanillaAdministrativa con Fecha = Fecha Actual, TipoOperacion = "Reporte Estratégico Consolidado", Observaciones con resumen consolidado de LoteMateriaPrima, LoteProductoTerminado, BajaPorAveria y Venta, asociada a Empleado (Gerente General) e Inventario, y FechaActualizacion de Inventario = Fecha Actual.',
               ],
-            },
-            {
-              etiqueta: "Contrato 10 — emitirDocumentoReporte(formatoSalida) [CU-06]",
-              texto: "",
-              lineas: [
-                "Precondiciones: reporte estratégico unificado en curso.",
-                "Postcondiciones: Fecha de PlanillaAdministrativa = Fecha Actual; se asocia con Empleado (Gerente General) e Inventario; FechaActualizacion de Inventario = Fecha Actual.",
-              ],
-            },
-            {
-              etiqueta: "Contrato 11 — generarReporteEstrategico(fechaDesde, fechaHasta, indicadores, formatoSalida) [CU-06]",
-              texto: "",
-              lineas: [
-                "Precondiciones: Gerente General autenticado y existen movimientos en las fechas ingresadas.",
-                'Postcondiciones: se crea PlanillaAdministrativa con Fecha = Fecha Actual, TipoOperacion = "Reporte Estratégico Consolidado", Observaciones con resumen consolidado, asociada a Empleado (Gerente General) e Inventario, y FechaActualizacion de Inventario = Fecha Actual.',
-              ],
-            },
-          ],
+            ],
+          },
         },
       ],
     },
@@ -5427,96 +5411,144 @@ export default function Inicio({
                   key={tarjeta.id}
                   type="button"
                   onClick={() => handleAbrirSeccion(tarjeta.id)}
-                  className={`group flex h-full cursor-pointer flex-col overflow-hidden rounded-[28px] border text-left transition-all duration-200 hover:-translate-y-0.5 lg:col-span-1 ${
+                  className={`group flex h-full cursor-pointer flex-col overflow-hidden rounded-[28px] border text-left transition-all duration-200 hover:-translate-y-0.5 ${
                     tarjeta.destacada
-                      ? "border-2 border-[#134E8E] bg-[#F5F1E8] hover:border-[#0D3B6E]"
-                      : "border-[#8A5A1E]/25 bg-[#F5F1E8] hover:border-[#134E8E]"
+                      ? "border-[#102B50] bg-[#102B50] text-white hover:border-[#E6C99B]"
+                      : "border-[#8A5A1E]/25 bg-[#F5F1E8] text-[#0F294A] hover:border-[#134E8E] hover:bg-[#FAF8F4]"
                   }`}
                 >
                   <div
                     className={`h-1.5 w-full ${
                       tarjeta.destacada
-                        ? "bg-gradient-to-r from-[#134E8E] via-[#8A5A1E] to-[#E6C99B]"
-                        : "bg-gradient-to-r from-[#102B50]/80 via-[#8A5A1E]/75 to-[#E6C99B]/80"
+                        ? "bg-gradient-to-r from-[#E6C99B] via-[#C88A2B] to-[#E6C99B]"
+                        : "bg-gradient-to-r from-[#134E8E] via-[#8A5A1E] to-[#E6C99B]"
                     }`}
                   />
 
-                  <div className="relative h-56 w-full overflow-hidden border-b border-[#8A5A1E]/20 bg-[#E8F2FA] sm:h-60">
-                    {tarjeta.fotoInstagram ? (
-                      <img
-                        src={tarjeta.fotoInstagram}
-                        alt={tarjeta.titulo}
-                        className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center">
-                        <span className="text-xs font-bold text-[#17466F]">
-                          {tarjeta.titulo}
-                        </span>
-                      </div>
-                    )}
-
-                    <span className="pointer-events-none absolute top-3 left-3 rounded-full border border-white/25 bg-[#102B50]/90 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-[#E6C99B]">
-                      {tarjeta.destacada ? "SGA" : `0${idx + 1}`}
+                  <div className="relative h-44 w-full overflow-hidden bg-sky-100">
+                    <span
+                      className={`absolute top-3 left-3 z-10 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-extrabold ${
+                        tarjeta.destacada
+                          ? "bg-[#E6C99B] text-[#102B50]"
+                          : "border border-[#8A5A1E]/25 bg-[#FAF8F4]/95 text-[#102B50]"
+                      }`}
+                    >
+                      0{idx + 1}
                     </span>
-
-                    {tarjeta.destacada && (
-                      <span className="pointer-events-none absolute top-3 right-3 rounded-full border border-[#E6C99B]/40 bg-[#134E8E] px-2.5 py-0.5 text-[9px] font-extrabold tracking-wider text-white uppercase">
-                        Sistema en vivo
-                      </span>
-                    )}
+                    <img
+                      src={tarjeta.fotoInstagram}
+                      alt={tarjeta.titulo}
+                      className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    />
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <h3 className="font-serif text-lg font-extrabold tracking-tight text-[#0F294A] transition-colors duration-150 group-hover:text-[#134E8E]">
+                      <span
+                        className={`text-[11px] font-extrabold tracking-widest uppercase ${
+                          tarjeta.destacada ? "text-[#E6C99B]" : "text-[#8A5A1E]"
+                        }`}
+                      >
+                        {tarjeta.destacada ? "Módulo Principal" : "Entrega TFI"}
+                      </span>
+                      <h3
+                        className={`mt-1 font-serif text-lg font-extrabold tracking-tight sm:text-xl ${
+                          tarjeta.destacada
+                            ? "text-white"
+                            : "text-[#0F294A] group-hover:text-[#134E8E]"
+                        }`}
+                      >
                         {tarjeta.titulo}
                       </h3>
-                      <p className="mt-2 text-xs italic leading-relaxed text-[#0C4A6E] sm:text-sm">
-                        {tarjeta.frase}
-                      </p>
-                      <p className="mt-1.5 text-xs leading-snug text-sky-950/75">
+                      <p
+                        className={`mt-2 text-xs leading-relaxed ${
+                          tarjeta.destacada ? "text-sky-100/85" : "text-sky-950/75"
+                        }`}
+                      >
                         {tarjeta.subtitulo}
+                      </p>
+                      <p
+                        className={`mt-3 border-t pt-2.5 text-xs italic leading-relaxed ${
+                          tarjeta.destacada
+                            ? "border-white/15 text-[#E6C99B]"
+                            : "border-[#8A5A1E]/15 text-sky-950/80"
+                        }`}
+                      >
+                        {tarjeta.frase}
                       </p>
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between pt-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8A5A1E]/20 bg-[#FAF8F4] px-3.5 py-1 text-[11px] font-bold tracking-wider text-[#0C4A6E] uppercase transition-colors duration-150 group-hover:border-[#134E8E] group-hover:bg-[#134E8E] group-hover:text-white">
-                        <span>
-                          {tarjeta.destacada ? "Abrir sistema" : "Explorar avance"}
-                        </span>
-                        <span aria-hidden="true">→</span>
+                    <div className="mt-5 flex items-center justify-between pt-2">
+                      <span
+                        className={`rounded-full px-3.5 py-1 text-xs font-bold tracking-wider uppercase transition-colors duration-150 ${
+                          tarjeta.destacada
+                            ? "bg-white text-[#102B50] group-hover:bg-sky-100"
+                            : "border border-[#8A5A1E]/20 bg-[#FAF8F4] text-[#0C4A6E] group-hover:border-[#134E8E] group-hover:bg-[#134E8E] group-hover:text-white"
+                        }`}
+                      >
+                        {tarjeta.destacada ? "Entrar" : "Ver avance"}
                       </span>
                       <span
                         aria-hidden="true"
-                        className="h-2 w-2 rounded-full bg-[#8A5A1E]/60 transition-colors duration-150 group-hover:bg-[#134E8E]"
-                      />
+                        className={`text-sm font-bold ${
+                          tarjeta.destacada ? "text-[#E6C99B]" : "text-[#134E8E]"
+                        }`}
+                      >
+                        →
+                      </span>
                     </div>
                   </div>
                 </button>
               ))}
             </div>
           </main>
-
-          <footer className="mt-4 border-t-2 border-[#E6C99B]/55 bg-[#102B50] text-white">
-            <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-4 px-6 py-6 text-xs sm:px-8 lg:px-10">
-              <div className="flex items-center gap-3">
-                <IconoCanasAzucar className="h-8 w-8 shrink-0" />
-                <div>
-                  <p className="font-serif text-sm font-bold text-white">
-                    Delmic Azúcar · Fraccionadora
-                  </p>
-                  <p className="text-[11px] text-[#E6C99B]">
-                    Concepción, Tucumán · Legado de Delfín y Micaela
-                  </p>
-                </div>
-              </div>
-              <p className="text-[11px] text-sky-200">
-                UTN · FRT · Comisión 2KA01 · Grupo 8 — Trabajo Final Integrador
-              </p>
-            </div>
-          </footer>
         </>
+      )}
+
+      {seccionActiva !== "sistema-gestion" && (
+        <footer className="mt-8 border-t-2 border-[#E6C99B]/55 bg-[#102B50] text-white">
+          <div className="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-4 px-6 py-6 text-center sm:flex-row sm:px-8 sm:text-left lg:px-10">
+            <div className="flex items-center gap-3">
+              <img
+                src={rutaLogoDelmic}
+                alt="Logo Delmic Azúcar"
+                className="h-11 w-auto max-w-[110px] rounded-lg bg-[#FAF8F4] p-1 object-contain"
+              />
+              <div>
+                <p className="font-serif text-sm font-extrabold tracking-tight text-white">
+                  Delmic Azúcar · {ETIQUETA_FRACCIONADORA}
+                </p>
+                <p className="text-xs text-[#E6C99B]">
+                  Concepción, Tucumán · UTN FRT · Comisión 2KA01 · Grupo 8
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={handleVolverAlInicio}
+                className="cursor-pointer rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold text-white transition-colors duration-150 hover:bg-white/20"
+              >
+                Inicio
+              </button>
+              <button
+                type="button"
+                onClick={handleIrAGanttGlobal}
+                className="cursor-pointer rounded-full border border-[#E6C99B]/45 bg-white/10 px-4 py-1.5 text-xs font-bold text-[#E6C99B] transition-colors duration-150 hover:bg-white/20"
+              >
+                Diagrama de Gantt
+              </button>
+              <button
+                type="button"
+                onClick={() => handleAbrirSeccion("sistema-gestion")}
+                className="cursor-pointer rounded-full bg-[#E6C99B] px-4 py-1.5 text-xs font-extrabold text-[#102B50] transition-colors duration-150 hover:bg-white"
+              >
+                Sistema SGA →
+              </button>
+            </div>
+          </div>
+        </footer>
       )}
     </div>
   );
